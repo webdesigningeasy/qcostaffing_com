@@ -1,0 +1,208 @@
+@charset "UTF-8";
+/* CSS Document */
+
+body{
+font-family: Arial, Helvetica, sans-serif;
+font-size: 14px;
+background: #ccc;
+margin: 0;
+padding: 0;
+line-height: 1.5;
+letter-spacing: 0.15px;
+word-spacing: 0.25px;
+}
+img{
+border: 0;
+}
+a:link{
+text-decoration: none;
+color: #55944e;
+border: 0;
+outline: none;
+}
+a:visited{
+text-decoration: none;
+color: #55944e;
+outline: none;
+}
+a:hover{
+text-decoration: none;
+color: #55944e;
+}
+#wrapper{
+width: 100%;
+margin: 0;
+padding: 0;
+position: relative;	
+}
+#login{
+margin: 0;
+padding: 25px;
+margin: auto;
+margin-top: 100px;
+width: 400px;
+background: #b1b0b0;
+border: solid 1px #e4e4d8;	
+}
+#header{
+width: 100%;
+background: #999;
+height: 62px;
+margin: 0;
+padding: 0;
+border: solid #e4e4d8;
+border-width: 0 0 1px 0;
+}
+	#header #nav{
+	width: 900px;
+	margin: 0;
+	margin: auto;
+	padding: 0;	
+	}
+	#header ul{
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	}
+	#header ul li{
+	float: left;
+	margin: 0;
+	padding: 15px 0 11px 0;
+	}
+		#header ul li a{
+		background: #b1b0b0;
+		display: block;
+		padding: 15px 15px 10px 15px;
+		border-top: solid 1px #e4e4d8;
+		border-right: solid 1px #999999;
+		border-bottom: 0;
+		border-left: solid 1px #e4e4d8;
+		}
+			#header ul li a:hover{
+			background: #333333;
+			display: block;
+			color: #999999;
+			}
+		#header ul li #selected{
+		background: #cccccc;
+		border-top: solid 1px #e4e4d8;
+		border-right: solid 1px #999999;
+		border-bottom: solid 3px #cccccc;
+		border-left: solid 1px #e4e4d8;
+		display: block;
+		}
+		
+#content{
+min-width: 900px;
+width: 80%;
+margin: 0;
+padding: 10px 20px 20px 20px;
+margin: auto;
+clear: both;
+overflow:auto;
+}
+#content h1{
+color: #333333;
+margin-top: 0;	
+}
+#content #new_page_button{
+padding: 0 0 25px 10px;	
+}
+#content #new_page_button a, #content #ContentLeft #upload_image input[type="submit"]{
+background: #333333;
+color: #cccccc;
+border-top: solid 1px #e4e4d8;
+border-right: solid 1px #666666;
+border-bottom: solid 1px #666666;
+border-left: solid 1px #e4e4d8;
+padding: 4px 10px 4px 8px;
+font-size: 12px;
+}
+#content #new_page_button a:hover, #content #ContentLeft #upload_image input[type="submit"]:hover{
+background: #b1b0b0;
+border-top: solid 1px #e4e4d8;
+border-right: solid 1px #666666;
+border-bottom: solid 1px #666666;
+border-left: solid 1px #e4e4d8;
+color: #55944e;
+}
+	#content #ContentLeft{
+	float: left;
+	margin: 0;
+	padding: 10px;
+	min-width: 255px;
+	width: 25%;
+	border: solid #999;
+	border-width: 0 1px 0 0;
+	min-height: 600px;
+	}
+	#content #ContentLeft #main_nav, #content #ContentLeft #utility_nav{
+	cursor:pointer;	
+	}
+		#content #ContentLeft #upload_image{
+		margin-bottom: 30px;	
+		}
+		#content #ContentLeft #upload_image input[type="submit"]{
+		magin: 20px;
+		}
+	#content #ContentLeft #secondary_nav{
+	padding: 0;
+	margin: 0;
+	}
+	#content #ContentLeft #secondary_nav ul { 
+	padding: 0;
+	margin: 4px 0 0 0;
+	list-style: none;
+	}
+	#content #ContentLeft #secondary_nav li { 
+	margin: 0;
+	padding: 3px 0pt 3px 16px;
+	}
+
+	#content #ContentRight{
+	float: right;
+	margin: 0;
+	padding: 10px 0 10px 20px;
+	min-width: 600px;
+	width: 65%;
+	min-height: 500px;
+	}
+		#content #ContentRight h2{
+		margin-top: 0;	
+		}
+		#content #ContentRight .form_section{
+		margin: 10px 0 20px 0;	
+		}
+		#content #ContentRight .form_section .form_input_description{
+		color: #777;
+		font-size: 12px;
+		width: 275px;
+		font-style:italic;
+		}
+		#content #ContentRight #image_table, #content #ContentRight #secondary_table{
+		border: solid 1px #b2bd9f;
+		}
+		#content #ContentRight #image_table th, #content #ContentRight #secondary_table th{
+		background: #d7e3c2;
+		border-bottom: solid 1px #b2bd9f;
+		padding: 5px 10px 5px 5px;
+		}
+		#content #ContentRight #image_table td, #content #ContentRight #secondary_table td{
+		padding: 5px 10px 10px 5px;
+		border-bottom: solid 1px #b2bd9f;
+		}
+		#content #ContentRight #image_table .even, #content #ContentRight #secondary_table .even{
+		background: #efefef;
+		margin: 20px;	
+		}
+		#content #ContentRight #image_table select, #content #ContentRight #secondary_table select{
+		width: 200px;
+		padding: 2px;	
+		}
+#footer{
+clear: both;
+}
+
+.red{
+color: red;	
+}

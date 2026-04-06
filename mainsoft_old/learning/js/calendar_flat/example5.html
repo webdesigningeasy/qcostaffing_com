@@ -1,0 +1,73 @@
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/1999/REC-html401-19991224/loose.dtd">
+<html>
+<head>
+
+	<script type='text/javascript' src='zapatec.js'></script>
+	<script type="text/javascript" src="calendar.js"></script>
+	<script type="text/javascript" src="calendar-en.js"></script>
+	<link href="green.css" rel="stylesheet" type="text/css">
+
+</head>
+<body>
+
+   <div id="calendar-container">
+
+      <div id="preview"> Click on a date</div>
+
+   </div>
+
+
+
+<script type="text/javascript">
+	<!--  to hide script contents from old browsers
+
+	//months are 0 based which is a little confusing
+	var SPECIAL_DAYS = [
+	[0, 1], //january first
+	[4, 1], //May 1
+	[4, 5], //May 5
+	[6, 4], //July 4
+	[6, 14], //July 14
+	[10, 29], //November 29
+	[11, 25] //December 25
+	];
+
+	function dateIsSpecial(year, month, day) {
+		for (ii = 0; ii < SPECIAL_DAYS.length; ii++) {
+			if (((SPECIAL_DAYS[ii] [0]) == month) &&
+			(((SPECIAL_DAYS[ii] [1]) == day))) {
+				return true;
+			}
+		}
+		return false;
+	};
+
+	function dateChanged(calendar) {
+		var preview = document.getElementById("preview");
+		if (preview) {
+			preview.innerHTML = calendar.currentDate.print('%Y-%m-%d');
+		}
+	};
+
+// end hiding contents from old browsers  -->
+</script>
+
+	<script type="text/javascript">
+		var cal = new Zapatec.Calendar.setup({
+		
+		flat         : "calendar-container", // ID of the parent element
+		flatCallback : dateChanged,          // our callback function
+		dateStatusFunc : function(date, y, m, d) {
+			if (dateIsSpecial(y, m, d)) return "zpCalSpecialDay";
+			else return false; // other dates are enabled
+			// return true if you want to disable other dates
+		}
+
+		});
+		
+	</script>
+
+</body>
+</html>

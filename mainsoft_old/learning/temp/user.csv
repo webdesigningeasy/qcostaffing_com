@@ -1,0 +1,4 @@
+First Name,Last Name,User Id,Password,Email,Facility Code,Facility Super Admin,Facility Admin,Report Admin,Active,Exel_id,Assign Group
+Angela,Wade,1083404,1083404,Francine.Fagan@psysolutions.com,fhp,N,N,N,Y,726,"Mandatory, Nurses, New_Nursing"
+Anthony,Zapisek,1083361,1083361,Francine.Fagan@psysolutions.com,fhp,N,N,N,Y,727,"Mandatory, Nurses, New_Nursing"
+Barbara,Asherman,1083336,1083336,Denise.Montgomery@psysolutions.com,fhp,N,N,N,Y,728,"Mandatory, Clinical Users, New_Clinical"

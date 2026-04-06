@@ -1,0 +1,1276 @@
+<!--
+// =========== Sections ===============
+// 0 - Personal		0	6 - Education			10
+// 1 - Phone		1	7 - Screening			11
+// 2 - Account		3	8 - Emergency			2
+// 3 - Address		4	9 - Desired Employment	8
+// 4 - Experience	7	10 - Profession			5
+// 5 - Employment	9	11 - Licensure			6
+var arySections = new Array("Personal","Phone","Account","Address","Experience","Employment","Education","Screening","Emergency","Desired","Profession","Licensure");
+var arySectionsRequired = new Array(2,2,3,4,2,7,3,2,3,3,1,4);
+var arySectionPercentage = new Array(arySections.length);
+var arySectionRequired = new Array(arySections.length);
+var strForm = "frmApply";
+
+var aryTravelProfClassExclusion = new Array(4,5,6,8,9,13,14,16,17,18,19,20,30,34,35,38,49,51,52,53,57,58,59,60,64,66,68,28,75,69,86,90,87,76,80,67,88);
+//var aryLocalProfClassExclusion = new Array(4,6,34,52);
+var arySectionsVerifyOrder = new Array(0,1,8,2,3,10,11,4,9,5,6,7);
+
+var aryReferalTypes = new Array();
+var blnRequireSource = true;
+// ========== Array definition ===========
+// 0 - Employer
+// 1 - Education
+// 2 - Experience
+// 3 - Licensure
+// 4 - Phone
+
+window._Employer = new DataControl("Employer", "<b>Employer:</b>&nbsp;", "<span class=\"color5 emphasis\">$Name$ $Facility$ $TypeOfUnit$ $StartDateMonth$ $StartDateYear$ $EndDateMonth$ $EndDateYear$</span>", "EmployerAdd",null, "EmployerCancel",null,"txtHidden0");
+window._Employer.AddField("Type", 0, null, "Type of employer is required.",true);
+window._Employer.AddField("Name", 0, null, "Name of employer is required.",true);
+window._Employer.AddField("Contact", 0, null, "Contact name is required.",true);
+window._Employer.AddField("ContactPhone", 1, null, "Contact phone is required.",true);
+window._Employer.AddField("MayWeContact", 0, null, null, null);
+window._Employer.AddField("Facility", null, " &#8226; $Facility", null, null);
+window._Employer.AddField("TypeOfUnit", null, " &#8226; $TypeOfUnit", null, null);
+window._Employer.AddField("City", null, null, null, null);
+window._Employer.AddField("State", null, null, null, null);
+window._Employer.AddField("Beds", null, null, null, null);
+window._Employer.AddField("StartDateYear", 9, null, "Start date year is required.", true);
+window._Employer.AddField("StartDateMonth", 9, " &#8226; $StartDateMonth", "Start date month is required.", true);
+window._Employer.AddField("EndDateYear", null, null, null, null);
+window._Employer.AddField("EndDateMonth", null, " to $EndDateMonth", null, null);
+window._Employer.AddField("PositionHeld", null, null, null, null);
+window._Employer.AddField("Supervisor", null, null, null, null);
+window._Employer.AddField("SupervisorPhone", 1, null, "Supervisor phone is invalid.", false);
+window._Employer.AlertErrors = false;
+
+window._Education = new DataControl("Education", "<b>Education:</b>&nbsp;", "<span class=\"color5 emphasis\">$Type$ $Name$ $Degree$</span>", "ExperienceAdd",null, "ExperienceCancel",null,"txtHidden1");
+window._Education.AddField("Type", 0, null, "Highest education type is required.", true);
+window._Education.AddField("Name", 0, " &#8226; $Name", "Highest education name is required.", true);
+window._Education.AddField("Degree", 0, " &#8226; $Degree", "Highest education degree/certification is required.", true);
+window._Education.AddField("City", null, null, null, null);
+window._Education.AddField("State", null, null, null, null);
+window._Education.AddField("Year", null, null, null, null);
+window._Education.AlertErrors = false;
+
+window._Experience = new DataControl("Experience", "<b>Experience:</b>&nbsp;", "<span class=\"color5 emphasis\">$Name$ $AreasOfSpecialtyYears$</span>", "ExperienceAdd",null, "ExperienceCancel",null,"txtHidden2");
+window._Experience.AddField("Name", 0, null, "Area of specialty is required.", true);
+window._Experience.AddField("AreasOfSpecialtyYears", 9, " &#8226; $AreasOfSpecialtyYears years", "Years of experience is required.", true);
+window._Experience.AlertErrors = false;
+
+window._Licensure = new DataControl("Licensure", "<b>Licensure:</b>&nbsp;", "<span class=\"color5 emphasis\">$State$ $Date$</span>", "LicensureAdd",null, "LicensureCancel",null,"txtHidden3");
+window._Licensure.AddField("Number", 0, null, "Licensure number is required.", true);
+window._Licensure.AddField("Date", 7, "  &#8226; $Date", "Licensure date is missing or invalid.", true);
+window._Licensure.AddField("State", 0, null, "Licensure state selection is required.", true);
+window._Licensure.AlertErrors = false;
+
+window._Phone = new DataControl("Phone", "<b>Phone:</b>&nbsp;", "<span class=\"color5 emphasis\">$Type$ $Number$</span>", "PhoneAdd",null, "PhoneCancel",null,"txtHidden4");
+window._Phone.AddField("Type", 0, null, "Type of phone is required.", true);
+window._Phone.AddField("Number", 1, " &#8226; $Number", "Phone number is missing or invalid.", true);
+window._Phone.LoadToPage = function(intRecord) {
+	loadPageObject(window._Phone,intRecord);
+}
+window._Phone.AlertErrors = false;
+
+var aryObjectSection = new Array(5,6,4,11,1);
+
+//define field tips
+var aryFieldTips = new Array();
+aryFieldTips["SuffixName"] = "If applicable, enter a suffix (ie; JR, SR, II, III)";
+aryFieldTips["Email"] = "We encourage entering your email in order to receive job opportunities, newletters, company updates etc.  Enter in the following format:  youremail@company.com";
+aryFieldTips["PhoneNumber"] = "Enter your phone numbers in the following format:  xxx-xxx-xxxx";
+aryFieldTips["PhoneType"] = aryFieldTips["PhoneNumber"];
+aryFieldTips["AccountName"] = "If you choose to have your user name and password automatically generated, the information will be displayed after submitting your application.";
+//aryFieldTips["AccountName"] = "If you choose to have your user name and password automatically generated, the information will be emailed to you.  Be sure you have entered a current email address.";
+aryFieldTips["AccountPassword"] = aryFieldTips["AccountName"];
+aryFieldTips["ConfirmAccountPassword"] = aryFieldTips["AccountName"];
+aryFieldTips["SecurityAnswer"] = aryFieldTips["AccountName"];
+aryFieldTips["Address"] = "If your mailing address is different from permanent, click box below to enter the information.";
+aryFieldTips["AptNo"] = aryFieldTips["Address"];
+aryFieldTips["County"] = aryFieldTips["Address"];
+aryFieldTips["City"] = aryFieldTips["Address"];
+aryFieldTips["State"] = aryFieldTips["Address"];
+aryFieldTips["Zip"] = aryFieldTips["Address"];
+aryFieldTips["ExperienceName"] = "Please include all areas of specialty for which you have experience.  Click on 'add additional experience' to enter.";
+aryFieldTips["ExperienceAreasOfSpecialtyYears"] = aryFieldTips["ExperienceName"];
+aryFieldTips["ProfessionType"] = "Select your professional classification."
+aryFieldTips["LicensureNumber"] = "Include all current state licenses or certifications.  Enter expiration dates in the format mm/dd/yyyy.";
+aryFieldTips["LicensureDate"] = aryFieldTips["LicensureNumber"];
+aryFieldTips["LicensureState"] = aryFieldTips["LicensureNumber"];
+aryFieldTips["EmployerType"] = "Enter current and previous employers and relevant unit history.  Click 'add an additional employer' to enter more or 'add additional units' if the same employer.";
+aryFieldTips["EmployerName"] = aryFieldTips["EmployerType"];
+aryFieldTips["EmployerContact"] = aryFieldTips["EmployerType"];
+aryFieldTips["EmployerContactPhone"] = aryFieldTips["EmployerType"];
+aryFieldTips["EmployerFacility"] = aryFieldTips["EmployerType"];
+aryFieldTips["EmployerTypeOfUnit"] = aryFieldTips["EmployerType"];
+aryFieldTips["EmployerCity"] = aryFieldTips["EmployerType"];
+aryFieldTips["EmployerState"] = aryFieldTips["EmployerType"];
+aryFieldTips["EmployerBeds"] = aryFieldTips["EmployerType"];
+aryFieldTips["EmployerStartDate"] = aryFieldTips["EmployerType"];
+aryFieldTips["EmployerEndDate"] = aryFieldTips["EmployerType"];
+aryFieldTips["EmployerPositionHeld"] = aryFieldTips["EmployerType"];
+aryFieldTips["EmployerSupervisor"] = aryFieldTips["EmployerType"];
+aryFieldTips["EmployerSupervisorPhone"] = aryFieldTips["EmployerType"];
+aryFieldTips["EducationType"] = "Enter your highest level of education.";
+aryFieldTips["EducationName"] = aryFieldTips["EducationType"];
+aryFieldTips["EducationDegree"] = aryFieldTips["EducationType"];
+aryFieldTips["EducationCity"] = aryFieldTips["EducationType"];
+aryFieldTips["EducationState"] = aryFieldTips["EducationType"];
+aryFieldTips["EducationYear"] = aryFieldTips["EducationType"];
+aryFieldTips["LearnAbout"] = "Help us keep track of our referral sources!  Please mark the appropriate source.";
+aryFieldTips["ReferralSource"] = aryFieldTips["LearnAbout"];
+
+var Popup = new PopupWindow("Info_Div");
+var IsMenuOpen = false;
+Popup.offsetY = -30;
+Popup.offsetX = 23;
+Popup.autoHide();
+
+function MouseOffSelection() {}
+
+document.onkeypress = keypressed;
+function keypressed(e) {
+    //where did the key press happen?
+    var currNode = e?e.target:window.event.srcElement;
+	var currCode = e?e.which:(window.event?window.event.keyCode:0);
+    if (currNode.name == "PhoneNumber" ||
+	  currNode.name == "EmergencyPhone" ||
+	  currNode.name == "EmployerContactPhone" || 
+	  currNode.name == "EmployerSupervisorPhone")
+		ReformatPhone(currNode.name,currCode);
+	if (currNode.name == "LicensureDate" || 
+	  currNode.name == "TravelAvailDate" || 
+	  currNode.name == "EmployerStartDate" || 
+	  currNode.name == "EmployerEndDate")
+		ReformatDate(currNode.name,currCode);
+}  
+
+function FillReferalTypes(intCode) {
+	if(intCode <= 0 || intCode == undefined) {intCode = document.getElementById("LearnAbout").value;}
+	var strHoldOver = document.getElementById("TCReferalTypeCarryOver").value;
+	var objList = document.getElementById("LearnAboutType");
+	objList.innerHTML = "";
+	if (aryReferalTypes[intCode] != null) {
+		objList.currentCode = intCode;
+		for (i=0;i<aryReferalTypes[intCode].length;i++) {
+			var newOpt = new Option(aryReferalTypes[intCode][i][1], aryReferalTypes[intCode][i][0]);
+			objList.options[objList.length] = newOpt;
+			if (strHoldOver == aryReferalTypes[intCode][i][0]) {objList.options[objList.length-1].selected = true;}
+		}
+	}
+	ChangeReferralTypes(objList.value);
+}
+
+function ChangeReferralTypes(strValue) {
+	var intCode = document.getElementById("LearnAboutType").currentCode;
+	swapDisplays("LearnAboutSourceNameTR",0);
+	for (t=0;t<aryReferalTypes[intCode].length;t++){
+		if (aryReferalTypes[intCode][t][0] == strValue) {
+			if (aryReferalTypes[intCode][t][2] == "True") {
+				swapDisplays("LearnAboutSourceNameTR",1);
+				blnRequireSource = true;
+			}else{
+				swapDisplays("LearnAboutSourceNameTR",0);
+				blnRequireSource = false;
+			}
+		}
+	}
+}
+
+function ShowInfoPopup(strAName, strNotes, strType) {
+	if (strType == null) strType = "";
+	switch (strType) {
+		case "Info_Div" :
+			window.InfoContent.innerHTML = strNotes;
+			Popup.populate(window.Info_Div.innerHTML);
+			break;
+		case "Security_Div" :
+			window.InfoSecurityContent.innerHTML = strNotes;
+			Popup.populate(window.Security_Div.innerHTML);
+			break;
+		default :
+			window.InfoContent.innerHTML = strNotes;
+			Popup.populate(window.Info_Div.innerHTML);
+			break;
+	}
+	IsMenuOpen = true;
+	Popup.showPopup(strAName);
+}
+
+function MoveSummary(){
+	if (ie && !opr6) {
+		if (document.body.scrollTop > 200) {
+			window.ApplicationSummary.style.top = document.body.scrollTop + 25;
+		}else{
+			window.ApplicationSummary.style.top = 290;
+		}
+		setTimeout("MoveSummary()", 50);
+	}
+}
+
+function swapAllDisplays(intMain, intSummary) {
+	for (i=0;i<arySections.length;i++) {
+		toggleSection(i, intMain, intSummary);
+	}
+}
+
+function toggleSection(intSection, intMain, intSummary) {
+	swapDisplays('Section_' + arySections[intSection],intMain);
+	swapDisplays('Section_' + arySections[intSection] + '_Summary',intSummary);
+}
+
+function toggleTravel() {
+	if (document[strForm]["EmploymentTypeTravel"].checked == true)
+		swapDisplays("tblTravelPref",1);
+	else
+		swapDisplays("tblTravelPref",0);
+}
+
+function toggleTravelPref() {
+	var objWork = document.getElementById("trTravelPref");
+
+	if (document[strForm]["TravelNoPref"].checked == true) {
+		objWork.className = "hidden";
+		document[strForm]["TravelStatePref1"].disabled = true;
+		document[strForm]["TravelStatePref2"].disabled = true;
+		document[strForm]["TravelStatePref3"].disabled = true;
+		document[strForm]["TravelCityPref1"].disabled = true;
+		document[strForm]["TravelCityPref2"].disabled = true;
+		document[strForm]["TravelCityPref3"].disabled = true;
+	} else {
+		objWork.className = "";
+		document[strForm]["TravelStatePref1"].disabled = false;
+		document[strForm]["TravelStatePref2"].disabled = false;
+		document[strForm]["TravelStatePref3"].disabled = false;
+		document[strForm]["TravelCityPref1"].disabled = false;
+		document[strForm]["TravelCityPref2"].disabled = false;
+		document[strForm]["TravelCityPref3"].disabled = false;
+	}
+}
+
+function swapMailAddress() {
+	if(document[strForm]["AddressDiffers"].checked == true) {
+		arySectionsRequired[3] = 8;
+		swapDisplays('Mailing_Address',1);
+	} else {
+		arySectionsRequired[3] = 4;
+		swapDisplays('Mailing_Address',0);
+	}
+}
+
+function pageOnload() {
+	blnAutoSave = true;
+	if (document.all) {n=0;ie=1;ns6=0;fShow="visible";fHide="hidden";}
+	if (document.getElementById&&!document.all) {n=0;ie=0;ns6=1;fShow="visible";fHide="hidden";}
+	if (document.layers) {n=1;ie=0;ns6=0;fShow="show";fHide="hide";}
+	opr6=ie&&navigator.userAgent.indexOf("Opera")!=-1
+	if(getField("txtPageMode") == "apply") {
+		if (getField("txtHidden0").length > 0 || 
+		getField("txtHidden1").length > 0 || 
+		getField("txtHidden2").length > 0 || 
+		getField("txtHidden3").length > 0 || 
+		getField("txtHidden4").length > 0) {
+			window._Employer.InitialData = getField("txtHidden0");
+			window._Education.InitialData = getField("txtHidden1");
+			window._Experience.InitialData = getField("txtHidden2");
+			window._Licensure.InitialData = getField("txtHidden3");
+			window._Phone.InitialData = getField("txtHidden4");
+		}
+	}
+	window._Employer.Initialize();	
+	window._Employer.CustomUpdate = function (obj) {
+		obj.AlertErrors = true;
+		obj.Update();
+		obj.AlertErrors = false;
+	}
+	window._Employer.CustomVerify = function (obj) {
+		var strError = verifyEmployer();
+		if (strError == "")
+			return true;
+		else
+			return false;
+	}
+	window._Employer.Summarize = function () {
+		SummarizeEmployer();
+	}
+	window._Employer.LoadToPage = function(intRecord) {
+		LoadEmployer(intRecord);
+	}
+
+	window._Education.Initialize();	
+	window._Education.CustomUpdate = function (obj) {
+		obj.AlertErrors = true;
+		obj.Update();
+		obj.AlertErrors = false;
+	}
+
+	window._Experience.Initialize();	
+	window._Experience.CustomUpdate = function (obj) {
+		obj.AlertErrors = true;
+		obj.Update();
+		obj.AlertErrors = false;
+	}
+
+	window._Licensure.Initialize();	
+	window._Licensure.CustomUpdate = function (obj) {
+		obj.AlertErrors = true;
+		obj.Update();
+		obj.AlertErrors = false;
+	}
+
+	window._Phone.Initialize();	
+	window._Phone.CustomUpdate = function (obj) {
+		obj.AlertErrors = true;
+		obj.Update();
+		obj.AlertErrors = false;
+	}
+
+	statusUpdate(0);statusUpdate(1);statusUpdate(2);statusUpdate(3);statusUpdate(4);
+	statusUpdate(5);statusUpdate(6);statusUpdate(7);statusUpdate(8);statusUpdate(9);
+	statusUpdate(10);statusUpdate(11);
+	swapAllDisplays(0,1);MoveSummary();
+	toggleSection(0,1,0);toggleSection(1,1,0);toggleSection(2,1,0);toggleSection(3,1,0);
+	toggleSection(4,1,0);toggleSection(5,1,0);toggleSection(6,1,0);toggleSection(7,1,0);
+	toggleSection(8,1,0);toggleSection(9,1,0);toggleSection(10,1,0);toggleSection(11,1,0);
+	
+	var objWork = document.getElementById("AddressDiffers");
+	if (objWork.checked == true)
+		swapDisplays('Mailing_Address',1);
+	else
+		swapDisplays('Mailing_Address',0);
+	if(getField("txtPageMode") == "apply") document[strForm]["FirstName"].focus();
+	
+	var aryTypes = document.getElementById("txtSourceTypes").value.split(Seperate(1));
+	for (i=0;i<aryTypes.length;i++) {
+		var aryPeices = aryTypes[i].split(Seperate(0));	
+		if (aryReferalTypes[aryPeices[2]] == null) aryReferalTypes[aryPeices[2]] = new Array();
+		aryReferalTypes[aryPeices[2]][aryReferalTypes[aryPeices[2]].length] = new Array(aryPeices[0], aryPeices[1], aryPeices[3]);
+	}
+	FillReferalTypes();
+}
+
+function getFieldTip(strField) {
+	document.strCurrentTip = strField;
+	var objWork = document.getElementById("CurrentFieldTip");
+	if (aryFieldTips[strField] == null)	{
+		//Standard tip
+		objWork.innerHTML = "If question is not applicable, please leave unanswered."
+	}else{
+		objWork.innerHTML = aryFieldTips[strField];
+	}
+	if (getFieldType(strField) != "select-one" && getFieldType(strField) != "select-multiple") document[strForm][strField].className += " backgroundColor2";
+	
+	if (document.getElementById(strField).addEventListener)
+		document.addEventListener('onblur', clearFieldTip, false);
+	else if (document.getElementById(strField).attachEvent)
+		document.getElementById(strField).attachEvent('onblur', clearFieldTip);
+}
+
+function clearFieldTip() {
+	document[strForm][document.strCurrentTip].className = document[strForm][document.strCurrentTip].className.replace(" backgroundColor2", "");
+	document[strForm][document.strCurrentTip].detachEvent('onblur', clearFieldTip)
+	window.CurrentFieldTip.innerHTML = "If question is not applicable, please leave unanswered.";
+}
+
+function createEmployer(intMode) {
+	//intMode
+	//	0 - Add
+	//  1 - Add Same Employer new unit
+	var intRetrieveFrom = 0;
+	if (intMode == 1) {
+		if (isBlank(getField("EmployerName"))) return false;
+		if (window._Employer.Current > 0)
+			intRetrieveFrom = window._Employer.Current;
+		else
+			intRetrieveFrom = window._Employer.Count + 1;
+	}
+	else {
+		setEmployee(false);
+	}
+	
+	window._Employer.AlertErrors = true;
+	var blnError;
+	if (window._Employer.Current > 0)
+		blnError = window._Employer.Update();
+	else
+		blnError = window._Employer.Insert();
+	
+	if (blnError == true) {
+		if (intMode == 1 && intRetrieveFrom != 0) {
+			document[strForm]["EmployerType"].value = window._Employer.Bin[intRetrieveFrom]["Type"];
+			document[strForm]["EmployerName"].value = window._Employer.Bin[intRetrieveFrom]["Name"];
+			document[strForm]["EmployerContact"].value = window._Employer.Bin[intRetrieveFrom]["Contact"];
+			document[strForm]["EmployerContactPhone"].value = window._Employer.Bin[intRetrieveFrom]["ContactPhone"];
+			document[strForm]["EmployerFacility"].value = window._Employer.Bin[intRetrieveFrom]["Facility"];
+			if (document[strForm]["EmployerType"].value == "Agency") {
+				document[strForm]["EmployerFacility"].disabled = false;
+				document[strForm]["EmployerFacility"].className = "";
+				document[strForm]["EmployerFacility"].value = "";
+				document[strForm]["EmployerFacility"].focus();
+			}else{
+				document[strForm]["EmployerFacility"].disabled = true;
+				document[strForm]["EmployerFacility"].className = "backgroundColor4";
+				document[strForm]["EmployerTypeOfUnit"].focus();
+			}
+			setEmployee(true);
+		}
+	}
+	window._Employer.AlertErrors = false;
+}
+
+function setEmployee(blnDisabled) {
+	if (blnDisabled == false) {
+		document[strForm]["EmployerType"].disabled = false;
+		document[strForm]["EmployerName"].disabled = false;
+		document[strForm]["EmployerContact"].disabled = false;
+		document[strForm]["EmployerContactPhone"].disabled = false;
+		document[strForm]["EmployerContactYes"].disabled = false;
+		document[strForm]["EmployerContactNo"].disabled = false;
+		document[strForm]["EmployerType"].className = "";
+		document[strForm]["EmployerName"].className = "";
+		document[strForm]["EmployerContact"].className = "";
+		document[strForm]["EmployerContactPhone"].className = "";
+	}
+	else {
+		document[strForm]["EmployerType"].disabled = true;
+		document[strForm]["EmployerName"].disabled = true;
+		document[strForm]["EmployerContact"].disabled = true;
+		document[strForm]["EmployerContactPhone"].disabled = true;
+		document[strForm]["EmployerContactYes"].disabled = true;
+		document[strForm]["EmployerContactNo"].disabled = true;
+		document[strForm]["EmployerType"].className = "backgroundColor4";
+		document[strForm]["EmployerName"].className = "backgroundColor4";
+		document[strForm]["EmployerContact"].className = "backgroundColor4";
+		document[strForm]["EmployerContactPhone"].className = "backgroundColor4";
+	}
+}
+
+function SummarizeEmployer() {
+	var strFieldName; var strFieldValue;
+	var strText = window._Employer.SummaryDesign;
+	var blnFound = false;
+	var strSummary = "<table id=\"" + window._Employer.Section + "_Summary\" width=\"100%\" cellpadding=\"0\" cellspacing =\"0\" border=\"0\">";
+	for (i=1; i<=window._Employer.Count; i++) {
+		if (window._Employer.Bin[i]["Type"] != "Agency")
+			strText = strText.replace("$Facility$ ","");
+		for (j=0; j<window._Employer.Items.length; j++) {
+			if (strText.indexOf("$" + window._Employer.Items[j][Constants.FieldName] + "$") > -1) {
+				strFieldName = window._Employer.Section + window._Employer.Items[j][Constants.FieldName];
+				strFieldValue = window._Employer.Bin[i][window._Employer.Items[j][Constants.FieldName]];
+				if (document[strForm][strFieldName].selectedIndex != null) {
+					for (var o=0; o < document[strForm][strFieldName].length; o++)	{	//try and match
+						if (document[strForm][strFieldName].options[o].value == strFieldValue) {
+							strFieldValue = document[strForm][strFieldName].options[o].text;
+							break;
+						}
+					}
+				}
+				blnFound = true;
+				if (window._Employer.Items[j][Constants.FieldSummary] == null || strFieldValue == "")
+					strText = strText.replace("$" + window._Employer.Items[j][Constants.FieldName] + "$", strFieldValue);
+				else
+					strText = strText.replace("$" + window._Employer.Items[j][Constants.FieldName] + "$", window._Employer.Items[j][Constants.FieldSummary].replace("$" + window._Employer.Items[j][Constants.FieldName],strFieldValue));
+			}
+		}
+		strSummary += "<tr><td valign=\"top\"><img src=\"/images/spacer.gif\" align=\"absmiddle\" name=\"" + window._Employer.Section + "Arrow" + i + "\">" + window._Employer.SummaryLabel + "</td><td width=\"100%\" valign=\"top\">" + strText + "</td>";
+		if (window._Employer.Edit != null) strSummary += "<td valign=\"top\" nowrap>&nbsp;<label id=\"" + window._Employer.Section + "_Edit" + i + "\" class=\"" + window._Employer.EditClass + "\" onClick=\"window._" + window._Employer.Section + ".LoadToPage(" + i + ");\">" + window._Employer.SummaryIndicClosed + window._Employer.Edit + "</label>&nbsp;</td>";
+		if (window._Employer.Delete != null) strSummary += "<td valign=\"top\" nowrap>&nbsp;<label id=\"" + window._Employer.Section + "_Delete" + i + "\" class=\"" + window._Employer.DeleteClass + "\" onClick=\"window._" + window._Employer.Section + ".DeleteRecord(" + i + ");\">" + window._Employer.Delete + "</label>&nbsp;</td>";
+		//strSummary += "<tr><td valign=\"top\">" + window._Employer.SummaryLabel + "</td><td width=\"100%\" valign=\"top\">" + strText + "</td>";
+		//if (window._Employer.Edit != null) strSummary += "<td valign=\"top\">&nbsp;<label id=\"" + window._Employer.Section + "_Edit" + i + "\" class=\"" + window._Employer.EditClass + "\" onClick=\"window._" + window._Employer.Section + ".LoadToPage(" + i + ");\">" + window._Employer.Edit + "</label>&nbsp;</td>";
+		//if (window._Employer.Delete != null) strSummary += "<td valign=\"top\">&nbsp;<label id=\"" + window._Employer.Section + "_Delete" + i + "\" class=\"" + window._Employer.DeleteClass + "\" onClick=\"window._" + window._Employer.Section + ".DeleteRecord(" + i + ");\">" + window._Employer.Delete + "</label>&nbsp;</td>";
+		//strSummary +="</tr>";
+		strText = window._Employer.SummaryDesign;
+	}
+	if (blnFound == false) strSummary += "<tr><td></td>";
+	strSummary +="</tr></table>";
+	setContents(window._Employer.Section + "_Summary", strSummary, 1);
+}
+
+function LoadEmployer(intRecord) {
+	if(intRecord == window._Employer.Current && intRecord > 0) {
+		if (!window._Employer.CustomUpdate(window._Employer)) return;
+		window._Employer.Update(window._Employer); return;
+	}
+	window._Employer.Summarize();
+	//setContents(window._Employer.Section + "_Edit" + intRecord, window._Employer.EditActive, 1);
+	setContents(window._Employer.Section + "_Edit" + intRecord, window._Employer.SummaryIndicOpen + window._Employer.EditActive, 1);
+	setClass(window._Employer.Section + "_Edit" + intRecord,window._Employer.EditActiveClass);
+	for (i=0; i<window._Employer.Items.length; i++) {
+		setField(window._Employer.Section + window._Employer.Items[i][Constants.FieldName], window._Employer.Bin[intRecord][window._Employer.Items[i][Constants.FieldName]]);
+	}
+	window._Employer.Current = intRecord
+	window._Employer.SetButtons(false,true,true);
+	MM_swapImage(window._Employer.Section + "Arrow" + intRecord,"","/images/icon_arrow_right.gif",1);
+	checkCustom(5);
+}
+
+function verifyEmployer(intInstanceID) {
+	var strError = ""; var strTempError = "";
+	var aryWork; var strMsg = ""; var strFieldName = ""; var strFirstFieldError = "";
+	if (intInstanceID > 0 && window._Employer.Count >= intInstanceID) {
+		//the instance is present
+	}else{
+		strError += verifyApplyNowField("EmployerType", 0, true);
+		strError += verifyApplyNowField("EmployerName", 0, true);
+		strError += verifyApplyNowField("EmployerContact", 0, true);
+		strError += verifyApplyNowField("EmployerContactPhone", 1, true);
+		strError += verifyApplyNowField("EmployerContact", 0, true);
+		strTempError += verifyApplyNowField("EmployerStartDateMonth", 9, true);
+		strTempError += verifyApplyNowField("EmployerStartDateYear", 9, true);
+		if (getField("EmployerEndDateMonth") != 0){
+			strTempError += verifyApplyNowField("EmployerEndDateYear", 9, true);
+			if (strTempError.indexOf("EmployerEndDateYear") != -1)
+				strMsg += "End date year is required.\n";
+			arySectionsRequired[5] = 8;
+		}else{
+			setField("EmployerEndDateYear",0)
+			arySectionsRequired[5] = 7;
+		}
+		//check start year to be less than end year
+		if (strTempError == "") {
+			if (getField("EmployerStartDateYear") == getField("EmployerEndDateYear")) {
+				//check months
+				if (getField("EmployerEndDateMonth") != 0){
+					if (Number(getField("EmployerStartDateMonth")) > Number(getField("EmployerEndDateMonth"))) {
+						strTempError += "^~EmployerStartDateMonth^~EmployerEndDateMonth"
+						document[strForm]["EmployerStartDateMonth"].className = "requiredSelect";
+						document[strForm]["EmployerEndDateMonth"].className = "requiredSelect";
+						strMsg += "End date month must be greater than start date month.\n";
+					}
+				}
+			} else {
+				if (Number(getField("EmployerStartDateYear")) > Number(getField("EmployerEndDateYear"))) {
+					if (getField("EmployerEndDateYear") > 0) {
+						strTempError += "^~EmployerStartDateYear^~EmployerEndDateYear"
+						document[strForm]["EmployerStartDateYear"].className = "requiredSelect";
+						document[strForm]["EmployerEndDateYear"].className = "requiredSelect";
+						strMsg += "End date year must be greater than start date year.\n";
+					}
+				}
+			}
+			if (strTempError == "") {
+				document[strForm]["EmployerStartDateYear"].className = "";
+				document[strForm]["EmployerEndDateYear"].className = "";
+				document[strForm]["EmployerStartDateMonth"].className = "";
+				document[strForm]["EmployerEndDateMonth"].className = "";
+			} else {
+				strError += strTempError;
+			}
+		} else {
+			strError += strTempError;
+		}
+		
+		if (isBlank(getField("EmployerSupervisorPhone")) == false)
+			strError += verifyApplyNowField("EmployerSupervisorPhone", 1, true);
+		else
+			document[strForm]["EmployerSupervisorPhone"].className = "";
+			
+		//Build error messages
+		aryWork = strError.split("^");
+		if (aryWork.length > 1) {
+			for(j=1; j < aryWork.length; j++) {
+				strFieldName = aryWork[j];
+				if (strFieldName.substr(0,1) == "~") strFieldName = strFieldName.substr(1,(aryWork[j].length - 1));
+				if (strFirstFieldError == "") strFirstFieldError = strFieldName;
+				strFieldName = strFieldName.substr(window._Employer.Section.length,(aryWork[j].length - 1));
+				for (i=0; i<window._Employer.Items.length; i++) 
+					if (window._Employer.Items[i][Constants.FieldName] == strFieldName)
+						if (window._Employer.Items[i][Constants.FieldVerify] != null) {
+							strMsg += window._Employer.Items[i][Constants.FieldVerify] + "\n";
+							break;
+						}
+			}
+		}
+		if (window._Employer.AlertErrors == true && strMsg != "") {
+			alert(strMsg);
+			if (strFirstFieldError != "") document[strForm][strFirstFieldError].focus();
+		}
+	}
+	return strError;
+}
+
+function verifyEducation(intInstanceID) {
+	var strError = "";
+	if (intInstanceID > 0 && window._Education.Count >= intInstanceID) {
+		//the instance is present
+	}else{
+		window._Education.Verify();
+		strError += window._Education.Error.Fields;
+	}
+	return strError;
+}
+
+function verifyExperience(intInstanceID) {
+	var strError = "";
+	if (intInstanceID > 0 && window._Experience.Count >= intInstanceID) {
+		//the instance is present
+	}else{
+		window._Experience.Verify();
+		strError += window._Experience.Error.Fields;
+	}
+	return strError;
+}
+
+ function verifyLicensure(intInstanceID) {
+	var strError = "";
+	if (intInstanceID > 0 && window._Licensure.Count >= intInstanceID) {
+		//the instance is present
+	}else{
+		window._Licensure.Verify();
+		strError += window._Licensure.Error.Fields;
+	}
+	return strError;
+} 
+
+ function verifyPhone(intInstanceID) {
+	var strError = "";
+	if (intInstanceID > 0 && window._Phone.Count >= intInstanceID) {
+		//the instance is present
+	}else{
+		window._Phone.Verify();
+		strError += window._Phone.Error.Fields;
+	}
+	return strError;
+} 
+
+function checkAccountOptions() {
+	if(isChecked('GenerateAccount','True')) {
+		swapDisplays('Account_Options',0);
+		setField("AccountName","");
+		setField("AccountPassword","");
+		setField("ConfirmAccountPassword","");
+		return true;
+	}else{
+		swapDisplays('Account_Options',1);
+		return false;
+	}
+}
+
+function calculateTotals() {
+	var intRequiredRemaning = 0;
+	var intRequiredTotal = 0;
+	var intWork;
+	var strWork;
+	for (i=0; i < arySectionRequired.length; i++) {
+		if (arySectionRequired[i] > 0) intRequiredRemaning += arySectionRequired[i];
+	}
+	for (i=0; i < arySectionsRequired.length; i++) {
+		intRequiredTotal += arySectionsRequired[i];
+	}
+
+	if (document[strForm]["EmploymentTypeLocal"].checked == false &&
+	document[strForm]["EmploymentTypePerDiem"].checked == false &&
+	document[strForm]["EmploymentTypeTravel"].checked == false) {
+		intRequiredRemaning -= 2;
+		intRequiredTotal -= 2;
+	}
+
+	var objWork = document.getElementById("RequiredRemaining");
+	objWork.innerHTML = intRequiredRemaning;
+	intWork = Math.round(((intRequiredTotal - intRequiredRemaning)/intRequiredTotal) * 100);
+	objWork = document.getElementById("TotalPercentage");
+	objWork.innerHTML = intWork + "% Complete";
+	if (intWork < 50) {
+		objWork.className = "color7";
+	}else if (intWork < 100) {
+		 objWork.className = "color6";
+	}else{
+		objWork.className = "color5";
+	}
+	for (i=10; i<=100; i+=10) {
+		if (i<50) {strWork = "red";}else if(i<100){strWork="orange";}else{strWork="green";}
+		if (intWork < i) strWork += "_fade";
+		document["Percentage_" + i].src="/images/percentage_box_" + strWork + ".gif";
+	}
+}
+
+function phoneControl(strError) {
+	var i;
+	var strPhoneError = "";
+	if (strError == "") {
+		swapDisplays("OtherPhone1", 1);
+		for (i=1;i<6;i++) {
+			if (isBlank(getField("Phone" + i)) == false) {
+				strPhoneError += verifyApplyNowField("Phone" + i, 1, false);
+				if (verifyApplyNowField("Phone" + i, 1, false) == "") {
+					swapDisplays("OtherPhone" + (i), 1);
+				} else {
+					swapDisplays("OtherPhone" + (i), 0);
+				}
+			}
+		}
+	}
+	return strPhoneError;
+}
+
+function verifyApplyNowField(strField, intType, blnRequired) {
+	if (verifyField(getField(strField), strField, intType) == false) {
+		var strFieldType = document[strForm][strField].type;
+		if (blnRequired) {
+			switch (strFieldType) {
+				case "text": case "textarea": case "checkbox":
+					document[strForm][strField].className = "required";
+					break;
+				case "select-one": case "select-multiple":
+					document[strForm][strField].className = "requiredSelect";
+					break;
+				case "radio":
+					document[strForm][strField].className = "required";
+					break;
+				case "hidden":
+					break;
+			}
+			return "^" + strField;
+		} else {
+			return "^~" + strField;
+		}
+	}else{
+		document[strForm][strField].className = "";
+		return ""
+	}
+}
+
+function createPageObject(objInstance) {
+	switch (objInstance.Section) {
+		case "Phone":
+			var strError = verifyPhonesAndTypes();
+			if (strError == "") {
+				objInstance.AlertErrors = true;
+				objInstance.Insert();
+				objInstance.AlertErrors = false;
+			}
+			break;
+		default:
+			objInstance.AlertErrors = true;
+			objInstance.Insert();
+			objInstance.AlertErrors = false;
+			break;
+	}
+}
+
+function loadPageObject(objInstance,intRecord) {
+	if(intRecord == objInstance.Current && intRecord > 0) {
+		switch (objInstance.Section) {
+			case "Phone":
+				var strError = verifyPhonesAndTypes();
+				if (strError == "") {
+					objInstance.AlertErrors = true;
+					objInstance.Update();
+					objInstance.AlertErrors = false;
+				}
+				return;
+				break;
+			default:
+				objInstance.AlertErrors = true;
+				objInstance.Update();
+				objInstance.AlertErrors = false;
+				break;
+		}
+	}
+	objInstance.Summarize();
+	setContents(objInstance.Section + "_Edit" + intRecord, objInstance.SummaryIndicOpen + objInstance.EditActive, 1);
+	setClass(objInstance.Section + "_Edit" + intRecord,objInstance.EditActiveClass);
+	for (i=0; i<objInstance.Items.length; i++) {
+		setField(objInstance.Section + objInstance.Items[i][Constants.FieldName], objInstance.Bin[intRecord][objInstance.Items[i][Constants.FieldName]]);
+	}
+	objInstance.Current = intRecord
+	objInstance.SetButtons(false,true,true);
+	MM_swapImage(objInstance.Section + "Arrow" + intRecord,"","/images/icon_arrow_right.gif",1);
+}
+
+function verifyPhonesAndTypes() {
+	var strError = "";
+	window._Phone.AlertErrors = true;
+	window._Phone.Verify();
+	window._Phone.AlertErrors = false;
+	strError += window._Phone.Error.Fields;
+	if (strError == "") strError += validatePhoneTypes();
+	return strError;
+}
+
+function validatePhoneTypes() {
+	var strError = "";
+	var strType = "";
+	var strFieldName = window._Phone.Section + window._Phone.Items[0][Constants.FieldName];
+	strType = getField(strFieldName);
+	if (window._Phone.Count > 0) {
+		for (i=1; i<=window._Phone.Count; i++) {
+			if (window._Phone.Current != i) {
+				if (window._Phone.Bin[i][window._Phone.Items[0][Constants.FieldName]] == strType) {
+					strError = "The type you are adding or changing to already exists.\n";
+					alert(strError);
+					return strError;
+				}
+			}
+		}
+	}
+	return strError;
+}
+
+function BuildPageErrors(strField) {
+	var strMsg = "";
+	switch (strField) {
+		case "FirstName" :
+			strMsg = "First name is required.\n";
+			break;
+		case "LastName" :
+			strMsg = "Last name is required.\n";
+			break;
+		case "Email" :
+			strMsg = "Email format is invalid.\n";
+			break;
+		case "PhoneType" :
+			strMsg = "Phone type is required.\n";
+			break;
+		case "PhoneNumber" :
+			strMsg = "Phone number is missing or invalid.\n";
+			break;
+		case "EmergencyName" :
+			strMsg = "Emergency contact name is required.\n";
+			break;
+		case "EmergencyRelation" :
+			strMsg = "Emergency contact relation is required.\n";
+			break;
+		case "EmergencyPhone" :
+			strMsg = "Emergency contact phone is missing or invalid.\n";
+			break;
+		case "GenerateAccountYes" : case "GenerateAccountNo" :
+			strMsg = "Please select option to choose your user name and password.\n";
+			break;
+		case "AccountName" :
+			strMsg = "User name is required.\n";
+			break;
+		case "AccountPassword" :
+			strMsg = "Password is required.\n";
+			break;
+		case "ConfirmAccountPassword" :
+			strMsg = "Confirm password is required.\n";
+			break;
+		case "AccountPasswordMismatch" :
+			strMsg = "Your passwords do not match.\n";
+			break;
+		case "AccountPasswordReenter" :
+			strMsg = "For security reasons, please re-enter your password.\n";
+			break;
+		case "SecurityQuestion" :
+			strMsg = "Security question is required.\n";
+			break;
+		case "SecurityAnswer" :
+			strMsg = "Security answer is required.\n";
+			break;
+		case "Address" :
+			strMsg = "Address is required.\n";
+			break;
+		case "City" :
+			strMsg = "City is required.\n";
+			break;
+		case "State" :
+			strMsg = "State is required.\n";
+			break;
+		case "Zip" :
+			strMsg = "Zip is required.\n";
+			break;
+		case "MailingAddress" :
+			strMsg = "Mailing address is required.\n";
+			break;
+		case "MailingCity" :
+			strMsg = "Mailing city is required.\n";
+			break;
+		case "MailingState" :
+			strMsg = "Mailing state is required.\n";
+			break;
+		case "MailingZip" :
+			strMsg = "Mailing zip is required.\n";
+			break;
+		case "ProfessionType" :
+			strMsg = "Profession is required.\n";
+			break;
+		case "HaveLicense" :
+			strMsg = "Current license/certification confirmation is required.\n";
+			break;
+		case "LicensureState" :
+			strMsg = "License state is required.\n";
+			break;
+		case "LicensureNumber" :
+			strMsg = "License/Cert.# is required.\n";
+			break;
+		case "LicensureDate" :
+			strMsg = "License expiration date is required.\n";
+			break;
+		case "ExperienceName" :
+			strMsg = "Areas of specialty is required.\n";
+			break;
+		case "ExperienceAreasOfSpecialtyYears" :
+			strMsg = "Yrs of exp. is required.\n";
+			break;
+		case "EmploymentTypeLocal" : case "EmploymentTypePerDiem" : case "EmploymentTypeTravel" : 
+			strMsg = "You must select desired employment type.\n";
+			break;
+		case "EmployerType" :
+			strMsg = "Type of employer is required.\n";
+			break;
+		case "EmployerName" :
+			strMsg = "Name of employer is required.\n";
+			break;
+		case "EmployerContact" :
+			strMsg = "Employer contact name is required.\n";
+			break;
+		case "EmployerContactPhone" :
+			strMsg = "Employer contact phone is missing or invalid.\n";
+			break;
+		case "EmployerStartDateMonth" :
+			strMsg = "Employer start date month is required.\n";
+			break;
+		case "EmployerStartDateYear" :
+			strMsg = "Employer start date year is required.\n";
+			break;
+		case "EmployerEndDateMonth" :
+			strMsg = "Employer end date month is required.\n";
+			break;
+		case "EmployerEndDateYear" :
+			strMsg = "Employer end date year is required.\n";
+			break;
+		case "EmployerSupervisorPhone" :
+			strMsg = "Employer supervisor phone must be a valid phone.\n";
+			break;
+		case "EducationType" :
+			strMsg = "Highest education type is required.\n";
+			break;
+		case "EducationName" :
+			strMsg = "Highest education name is required.\n";
+			break;
+		case "EducationDegree" :
+			strMsg = "Highest education degree/certification is required.\n";
+			break;
+		case "LearnAboutType" :
+			strMsg = "Source of how you found out about us is required.\n";
+			break;
+		case "ReferralSource" :
+			strMsg = "Source name of how you found out about us is required.\n";
+			break;
+	}
+	return(strMsg);
+}
+
+function submitVerify() {
+	var strError;
+	var strMsg = "";
+	var strFirstFieldError = "";
+	var strWork;
+	var aryWork;
+	var intRemaining = 0;
+	var intErrors = 0;
+
+	//Update the multiple entries for any unsaved data
+	if (window._Employer.Current > 0)
+		window._Employer.Update();
+	else
+		window._Employer.Insert();
+	if (window._Education.Current > 0)
+		window._Education.Insert();
+	else
+		window._Education.Insert();
+	if (window._Experience.Current > 0)
+		window._Experience.Insert();
+	else
+		window._Experience.Insert();
+	if (window._Experience.Current > 0)
+		window._Experience.Insert();
+	else
+		window._Experience.Insert();
+	if (window._Licensure.Current > 0)
+		window._Licensure.Insert();
+	else
+		window._Licensure.Insert();
+	if (window._Phone.Current > 0)
+		window._Phone.Insert();
+	else
+		window._Phone.Insert();
+
+	//validate required fields	
+	for(x=0; x < arySectionsVerifyOrder.length; x++) {
+		i = arySectionsVerifyOrder[x];
+		strError = sectionVerify(i);
+		aryWork = strError.split("^");
+		if (aryWork.length > 1) {
+			for(j=1; j < aryWork.length; j++) {
+				if (aryWork[j].substr(0,1) == "~") {
+					strWork = BuildPageErrors(aryWork[j].substr(1,(aryWork[j].length - 1)));
+					if (strFirstFieldError == "") strFirstFieldError = aryWork[j].substr(1,(aryWork[j].length - 1));
+				}
+				else {
+					strWork = BuildPageErrors(aryWork[j]);
+					if (strFirstFieldError == "") strFirstFieldError = aryWork[j];
+				}
+				//Check for dup msg
+				if (strMsg.indexOf(strWork) == -1) strMsg += strWork;
+			}
+			swapDisplays('Section_' + arySections[i],1);
+			swapDisplays('Section_' + arySections[i] + '_Summary',0);
+		}else{
+			swapDisplays('Section_' + arySections[i],0);
+			swapDisplays('Section_' + arySections[i] + '_Summary',1);	
+		}
+	}
+	//Check to make sure at least 1 home phone was selected
+	var blnFoundHome = false;
+	if (window._Phone.Count > 0) {
+		for (i=1; i<=window._Phone.Count; i++) {
+			if (window._Phone.Bin[i][window._Phone.Items[0][Constants.FieldName]] == "HOME") blnFoundHome = true;
+		}
+	}
+	if (blnFoundHome == false) {
+		document[strForm]["PhoneType"].className = "requiredSelect";
+		document[strForm]["PhoneNumber"].className = "required";
+		swapDisplays('Section_Phone',1);
+		swapDisplays('Section_Phone_Summary',0);
+		if (strMsg != "") 
+			strMsg += "\n";
+		else
+			document[strForm]["PhoneType"].focus();
+		strMsg += "You must enter a Home Phone.";
+	} else {
+		document[strForm]["PhoneType"].className = "";
+		document[strForm]["PhoneNumber"].className = "";
+	}
+
+	if (strMsg != "") {
+		alert(strMsg);
+		if (strFirstFieldError != "") document[strForm][strFirstFieldError].focus();
+		return false;
+	}
+	
+	//Build the hidden fields to submit
+	window._Employer.WriteToField();
+	window._Education.WriteToField();
+	window._Experience.WriteToField();
+	window._Phone.WriteToField();
+	window._Licensure.WriteToField();
+	return true;
+}
+
+function agreementVerify() {
+	if (document[strForm]["AcceptAgreement"].checked == false) {
+		alert("Please read and accept the employment agreement to continue.");
+		document[strForm]["AcceptAgreement"].focus();
+		return false;
+	}
+	if (document[strForm]["txtSaveIndic"].value == "0")	{
+		document[strForm]["txtSaveIndic"].value = "1";
+		return true;
+	} else {
+		return false;
+	}
+}
+
+function sectionVerify(intSection) {
+	var strError = "";
+	switch (intSection) {
+		case 0://Personal
+			setField("FirstName",FormatNameCase(getField("FirstName")))
+			setField("MiddleName",FormatNameCase(getField("MiddleName")))
+			setField("LastName",FormatNameCase(getField("LastName")))
+			setField("SuffixName",FormatNameCase(getField("SuffixName")))
+			setField("NickName",FormatNameCase(getField("NickName")))
+			strError += verifyApplyNowField("FirstName", 0, true);
+			strError += verifyApplyNowField("LastName", 0, true);
+			if (isBlank(getField("Email")) == false) {
+				var strTempError = verifyApplyNowField("Email", 4, false);
+				strError += strTempError;
+				if (strTempError == "")
+					document[strForm]["Email"].className = "";
+				else
+					document[strForm]["Email"].className = "required";
+			}else{
+				document[strForm]["Email"].className = "";
+			}
+			break;
+		case 1://Phone
+			strError += verifyPhone(1);
+			break;
+		case 2://Account
+			if (document[strForm]["GenerateAccountYes"].checked == false &&
+			document[strForm]["GenerateAccountNo"].checked == false ) {
+				//strError += "^GenerateAccountYes" + "^GenerateAccountNo";
+				arySectionsRequired[2] = 4;
+				strError += verifyApplyNowField("GenerateAccountYes", 5, true);
+				strError += verifyApplyNowField("GenerateAccountNo", 5, true);
+				strError += verifyApplyNowField("SecurityQuestion", 0, true);
+				strError += verifyApplyNowField("SecurityAnswer", 0, true);
+			} else {
+				//swapDisplays('Security_Options',1);
+				document[strForm]["GenerateAccountYes"].className = "";
+				document[strForm]["GenerateAccountNo"].className = "";
+				if (!checkAccountOptions()) {
+					arySectionsRequired[2] = 6;
+					strError += verifyApplyNowField("AccountName", 0, true);
+					if (getField("txtHidden0") == "") {
+						strError += verifyApplyNowField("AccountPassword", 0, true);
+						strError += verifyApplyNowField("ConfirmAccountPassword", 0, true);
+					}else{
+						var strErrorTemp = "";
+						strErrorTemp = verifyApplyNowField("AccountPassword", 0, true);
+						strErrorTemp += verifyApplyNowField("ConfirmAccountPassword", 0, true);
+						if (strErrorTemp != "") {
+							strError += "^~AccountPasswordReenter";
+						}
+					}
+					if (getField("AccountPassword") != getField("ConfirmAccountPassword")) {
+						strError += "^~AccountPasswordMismatch"
+					}
+				}else{
+					arySectionsRequired[2] = 3;
+				}
+				strError += verifyApplyNowField("SecurityQuestion", 0, true);
+				strError += verifyApplyNowField("SecurityAnswer", 0, true);
+				//alert(strError);
+			}
+			break;
+		case 3://Address
+			setField("Address",FormatNameCase(getField("Address")))
+			setField("County",FormatNameCase(getField("County")))
+			setField("City",FormatNameCase(getField("City")))
+			setField("MailingAddress",FormatNameCase(getField("MailingAddress")))
+			setField("MailingCounty",FormatNameCase(getField("MailingCounty")))
+			setField("MailingCity",FormatNameCase(getField("MailingCity")))
+			strError += verifyApplyNowField("Address", 0, true);
+			strError += verifyApplyNowField("City", 0, true);
+			strError += verifyApplyNowField("State", 0, true);
+			strError += verifyApplyNowField("Zip", 0, true);
+			if (document[strForm]["AddressDiffers"].checked == true) {
+				strError += verifyApplyNowField("MailingAddress", 0, true);
+				strError += verifyApplyNowField("MailingCity", 0, true);
+				strError += verifyApplyNowField("MailingState", 0, true);
+				strError += verifyApplyNowField("MailingZip", 0, true);
+			}
+			break;
+		case 4://Experience
+			strError += verifyExperience(1);
+			break;
+		case 5://Employment
+			strError += verifyEmployer(1);
+			break;
+		case 6://Education
+			setField("EducationName",FormatNameCase(getField("EducationName")))
+			setField("EducationCity",FormatNameCase(getField("EducationCity")))
+			strError += verifyEducation(1);
+			break;
+		case 7://Screening
+			strError += verifyApplyNowField("LearnAboutType", 0, true);
+			if (blnRequireSource == true) {
+				arySectionsRequired[7] = 2;
+				strError += verifyApplyNowField("ReferralSource", 0, true);
+			}else{
+				arySectionsRequired[7] = 1;
+			}
+			break;
+		case 8://Emergency
+			strError += verifyApplyNowField("EmergencyName", 0, true);
+			strError += verifyApplyNowField("EmergencyRelation", 0, true);
+			strError += verifyApplyNowField("EmergencyPhone", 1, true);
+			break;
+		case 9://Desired
+			if (document[strForm]["EmploymentTypeLocal"].checked == false &&
+				document[strForm]["EmploymentTypePerDiem"].checked == false &&
+				document[strForm]["EmploymentTypeTravel"].checked == false) {
+				arySectionsRequired[9] = 3;
+				strError += verifyApplyNowField("EmploymentTypeLocal", 5, true);
+				strError += verifyApplyNowField("EmploymentTypePerDiem", 5, true);
+				strError += verifyApplyNowField("EmploymentTypeTravel", 5, true);
+				//strError += "^EmploymentTypeLocal" + "^EmploymentTypePerDiem" + "^EmploymentTypeTravel";
+			} else {
+				arySectionsRequired[9] = 1;
+				document[strForm]["EmploymentTypeLocal"].className = "";
+				document[strForm]["EmploymentTypePerDiem"].className = "";
+				document[strForm]["EmploymentTypeTravel"].className = "";
+			}
+				
+			if (isBlank(getField("TravelAvailDate")) == false && getField("TravelAvailDate") != "mm/dd/yyyy")
+				strError += verifyApplyNowField("TravelAvailDate", 7, false);
+			break;
+		case 10://Profession
+			strError += verifyApplyNowField("ProfessionType", 0, true);
+			break;
+		case 11://Licensure
+			strError += verifyApplyNowField("HaveLicense", 5, true);
+			strError += verifyLicensure(1);
+			break;
+	}
+	return strError;
+}
+
+function statusUpdate(intSection,intObject) {
+	if (intObject != null) intSection = aryObjectSection[intObject];
+	var strError = sectionVerify(intSection);
+	var intRequired = arySectionsRequired[intSection];
+	var intTotalRequireFound = strError.split("^").length - 1;
+
+	var intTotalErrorsFound = strError.split("~").length - 1;
+	var intRequiredTotal = intTotalRequireFound - intTotalErrorsFound;
+	if (intRequired == 0) {
+		arySectionPercentage[intSection] = 100;
+	}else{
+		var intTotalErrorsFound = strError.split("~").length - 1;
+		arySectionPercentage[intSection] = Math.round((((intRequired - (intRequiredTotal))) / intRequired) * 100);
+	}
+	arySectionRequired[intSection] = intRequiredTotal;
+	
+	var objWork = document.getElementById("Section_" + arySections[intSection] + "_Summary");
+	objWork.innerHTML = "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;" + arySectionRequired[intSection] + " question(s) left - click to expand";
+	objWork = document.getElementById("Section_" + arySections[intSection] + "_Percentage");
+	objWork.innerHTML = arySectionPercentage[intSection] + "% Complete";
+	
+	objWork = document.getElementById("Section_" + arySections[intSection] + "_Percentage");
+	if (arySectionPercentage[intSection] < 50) {
+		objWork.className = "color7";
+	}else if (arySectionPercentage[intSection] < 100) {
+		 objWork.className = "color6";
+	}else{
+		objWork.className = "color5";
+	}	
+	calculateTotals();
+	checkCustom(intSection);
+	return strError;
+}
+
+function resetEmployer() {
+	window._Employer.ResetForm();
+	setEmployee(false);
+	checkCustom(5);
+}
+
+function checkCustom(intSection) {
+	switch (intSection) {
+		case 10 :	//Profession
+			//Check for profession type, do not allow travel if selected
+			if (inArray(aryTravelProfClassExclusion,getField("ProfessionType"))) {
+				document[strForm]["EmploymentTypeTravel"].checked = false;
+				document[strForm]["EmploymentTypeTravel"].disabled = true;
+			} else 
+				document[strForm]["EmploymentTypeTravel"].disabled = false;
+			//Check for profession type, do not allow local contract if selected
+			//if (inArray(aryLocalProfClassExclusion,getField("ProfessionType"))) {
+			//	document[strForm]["EmploymentTypeLocal"].checked = false;
+			//	document[strForm]["EmploymentTypeLocal"].disabled = true;
+			//} else 
+				document[strForm]["EmploymentTypeLocal"].disabled = false;
+			toggleTravel();
+			break;
+		case 5 :	//Employer
+			if (getField("EmployerType") == "Agency") {
+				document[strForm]["EmployerFacility"].disabled = false;
+				document[strForm]["EmployerFacility"].className = "";
+			}
+			else {
+				document[strForm]["EmployerFacility"].disabled = true;
+				document[strForm]["EmployerFacility"].className = "backgroundColor4";
+				document[strForm]["EmployerFacility"].value = document[strForm]["EmployerName"].value;
+			}
+			break;
+	}
+}
+
+function updateObjectToDatabase(intObject,intInstanceID) {}
+
+-->

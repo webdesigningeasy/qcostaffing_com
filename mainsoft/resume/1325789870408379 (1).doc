@@ -1,0 +1,278 @@
+
+<html
+	xmlns:o="urn:schemas-microsoft-com:office:office"
+	xmlns:w="urn:schemas-microsoft-com:office:word"
+	xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+	<title>Untitled</title>
+	
+	<!--[if gte mso 9]>
+	<xml>
+	<w:WordDocument>
+	<w:View>Print</w:View>
+	<w:Zoom>100</w:Zoom>
+	<w:DoNotOptimizeForBrowser/>
+	</w:WordDocument>
+	</xml>
+	<![endif]-->
+		
+	
+	<style type="text/css">
+		body {
+	margin: 0;
+	padding: 0;
+	background-color: white;
+	color: black;
+}
+
+.clear {
+	clear: both;
+}
+
+.spacer {
+	color: white;
+	height: 1em;
+}
+
+.hiddendot {	/* needed to force correct display in Word */
+	color: white;
+	height: 1.25em;
+}
+
+/* ////////// HEADER CONTENT ////////// */
+#head_wrapper {
+	margin: 0;
+}
+
+#username {
+	font-size: 120%;
+	font-weight: bold;
+	margin-bottom: 0.5em;
+}
+
+/* ///// INTRO SECTION STYLES ///// */
+.section_wrapper {
+	/*margin: 1.25em 0 0 0;*/
+}
+
+.section_label {
+	font-weight: bold;
+	margin-bottom: 0.5em;
+	padding-bottom: 5px;
+	border-bottom: 1px solid black;
+}
+
+.section_data {
+	margin: 0 0 0 150px;
+}
+
+/* ///// EDUCATION SECTION STYLES ///// */
+.edu_data {
+
+}
+
+.edu_school_name {
+
+}
+
+.edu_location {
+
+}
+
+.edu_date {
+
+}
+
+.edu_GPA {
+	font-style: italic;
+	margin-top: 0.5em;
+}
+
+.edu_Degree {
+	font-style: italic;
+	margin-top: 0.5em;
+}
+
+.edu_Majors {
+	margin-top: 0.5em;
+}
+
+.edu_details {
+
+}
+
+.edu_description {
+	margin-top: 0.5em;
+}
+
+/* ///// JOB SECTION STYLES ///// */
+.job_data {
+	margin: 0;
+}
+
+.job_company_name {
+	font-weight: bold;
+}
+
+.job_date {
+
+}
+
+.job_location {
+
+}
+
+.job_title {
+	font-weight: normal;
+	font-style: italic;
+}
+
+.job_description {
+	margin-top: 0.5em;
+}
+
+		#resume {
+			font-family: "Times New Roman";
+			font-size: 12pt;	/* changed from px */
+			line-height: 1.1em;
+		}
+
+		table.hdr, table.exp, table.edu, table.func, table.sect {
+			width: 100%;
+			font-family: "Times New Roman";
+			font-size: 12pt;
+			margin: 0;
+			padding: 0;
+			border-collapse: collapse;
+		}
+
+		.hdr td, .exp td, .edu td, .func td, .sect td {
+			padding: 0;
+			vertical-align: top;
+		}
+
+		@page resume {
+			size: 8.5in 11.0in;
+			margin: 1.00in 1.25in 1.00in 1.25in;
+		}
+
+		div#resume {
+			page: resume;
+		}
+	</style>
+	
+ </head>
+<body>
+
+
+<div id="resume">
+
+<div id="head_wrapper">
+	
+		<table class="hdr">
+		<tr>
+			<td colspan="2" valign="top"><div id="username">Prince O Jordan</div></td>
+		</tr>
+		<tr>
+			<td width="50%" valign="top">484-620-4760<br />princejordan73@gmail.com</td>
+			<td width="50%" align="right" valign="top">1513 Manchester ct apt 104<br />West Chester, PA 19380</td>
+		</tr>
+		</table>
+	
+</div>	
+<div class="hiddendot">.</div>
+		<div class="section_wrapper">
+	
+			<div class="section_label">OBJECTIVE</div>
+		
+		<div class="section_data">
+			A position as a Residential Counselor 
+		</div>	
+	
+	</div>	
+	<div class="hiddendot">.</div>
+		<div class="section_wrapper">
+	
+			<div class="section_label">SUMMARY OF SKILLS</div>
+		
+		<div class="section_data">
+			Three years experience assisting in the coordination of residential services<br />and providing professional treatment and care to residents.<br />provides quality youth care and close intensive supervision of male adolescent clients in a residential setting. <br />provides a range of residential counseling and skills training services to clients <br />tracking and reporting on resident’s treatment progress and providing peer leadership. 
+		</div>	
+	
+	</div>	
+	<div class="hiddendot">.</div>
+		<div class="section_wrapper">
+	
+		<div class="section_label">EDUCATION</div>
+	
+				<div class="edu_data">
+				<table class="edu">
+				
+				<tr>
+					<td width="150" valign="top">August 2010</td>
+					<td valign="top"><strong>Delaware County Community Collage</strong></td>
+					<td align="right" valign="top" nowrap="nowrap">Marple, PA</td>
+				</tr>
+				<tr>
+					<td width="150" valign="top"></td>
+					<td colspan="2" valign="top"><div class="edu_Degree">Associate Degree in Business Administration</div></td>
+				</tr>
+				
+		</table>
+			
+		</div>
+		
+	</div>	
+	<div class="hiddendot">.</div>
+		<div class="section_wrapper">
+	
+		<div class="section_label">EXPERIENCE</div>
+	
+				<div class="job_data">
+				<table class="exp">
+				
+				<tr>
+					<td width="150" valign="top">January 2009 - <br />&nbsp;&nbsp;March 2011</td>
+					<td valign="top"><div class="job_company_name">Pennsylvania Clinical Schools, 1830 Towerview Drive, , PA 19320, 877<br /><div class="job_title">residential youth counselor</div></div></td>
+					<td align="right" valign="top" nowrap="nowrap">Coatesville, PA</td>
+				</tr>
+				
+					<tr>
+						<td width="150" valign="top" nowrap="nowrap"></td>
+						<td colspan="2" valign="top"><div class="job_description">•	Provides a nurturing environment and close, intensive supervision and security for adolescent residents in a residential treatment program<br />•	Utilizes behavior management techniques appropriately with residents<br />•	Employs relationship and counseling skills effectively<br />•	Works effectively within a team of co-workers<br />•	Completes all resident reports, plans and records in a timely manner in accordance with program procedures</div></td>
+					</tr>
+				
+				<tr><td colspan="3"><div class="spacer">.</div></td></tr>
+			
+				<tr>
+					<td width="150" valign="top">January 2008 - <br />&nbsp;&nbsp;Present</td>
+					<td valign="top"><div class="job_company_name">Carelink Community Support Services<br /><div class="job_title">Direct Care</div></div></td>
+					<td align="right" valign="top" nowrap="nowrap">Eddy Stone, PA</td>
+				</tr>
+				
+					<tr>
+						<td width="150" valign="top" nowrap="nowrap"></td>
+						<td colspan="2" valign="top"><div class="job_description">•	Help in providing complete Activity of Daily Living for adult resident. <br />•	Responsible for keeping tasks and cooking meal. <br />•	Make sure that all the residents are receiving proper medication, meals, hygiene and basic care. <br />•	Responsible for reporting all activities to supervisors. <br />•	Supervise behavior of residents. <br />•	Responsible for other duties as assigned.</div></td>
+					</tr>
+				
+		</table>
+			
+		</div>
+		
+	</div>	
+	<div class="hiddendot">.</div>
+		<div class="section_wrapper">
+	
+			<div class="section_label">REFERANCES</div>
+		
+		<div class="section_data">
+			Available upon request 
+		</div>	
+	
+	</div>	
+	
+</div>	
+
+</body>
+</html>
+

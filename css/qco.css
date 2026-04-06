@@ -1,0 +1,564 @@
+body{
+background: #eaeaf4;
+font-family: pragmatica-web-condensed,sans-serif;
+font-size: 12px;
+color: #3a3a3c;
+margin: 0;
+padding: 0;
+line-height: 1.5;
+letter-spacing: 0.15px;
+word-spacing: 0.05px;
+}
+img{
+border: 0;
+}
+a:link{
+color: #2e3190;
+border: 0;
+outline: none;
+text-decoration: none;
+}
+a:visited{
+text-decoration: none;
+color: #2e3190;
+outline: none;
+}
+a:hover{
+text-decoration: underline;
+color: #b74a55;
+} 
+input[type='text'], input[type='password'], textarea{
+padding: 2px;
+width: 200px;	
+}
+select{
+padding: 2px;
+width: 210px;	
+}
+input[type='submit']{
+padding: 3px 2px 3px 2px;
+width: 100px;	
+}
+	#wrap{
+	position: relative;
+	width: 100%;
+	margin: 0;
+	padding: 0;
+	}
+		#header{
+		width: 900px;
+		height: 127px;
+		margin: 0 auto;
+		padding: 0;
+		}
+			#header #header_top{
+			width: 900px;
+			margin: 0;
+			height: 82px;
+			padding: 0;
+			}
+				#header #header_top #left{
+				float: left;
+				margin: 0;
+				padding: 0;
+				height: 80px;
+				width: 356px;
+				}
+					#header #header_top #left #logo{
+					margin: 0;
+					padding: 0;
+					}
+				#header #header_top #right{
+				float: right;
+				margin: 0 4px 0 0;
+				padding: 0;
+				width: 385px;
+				height: 80px;
+				position: relative;
+				z-index: 700;
+				}
+					#header #header_top #right #nro{
+					clear: both;
+					color: #273693;
+					background: #c5c6e2;
+					font-size: 15px;
+					width: 385px;
+					margin: 0;
+					padding: 0;
+					-moz-border-radius-bottomleft: 8px;
+					-webkit-border-bottom-left-radius: 8px;
+					-moz-border-radius-bottomright: 8px;
+					-webkit-border-bottom-right-radius: 8px;
+					border-bottom-left-radius: 8px;
+					border-bottom-right-radius: 8px;
+
+					-moz-box-shadow: 3px 2px 3px #333; /* Firefox 3.6 and earlier */
+					-webkit-box-shadow: 3px 2px 3px #333; /* Safari */
+					box-shadow: 3px 2px 3px #333;
+					text-align: right;
+					}
+						#header #header_top #right #nro a{
+						color: #273693;
+						text-transform: uppercase;
+						font-weight: bold;
+						text-decoration: none;
+						}
+							#header #header_top #right #nro a:hover{
+							color: #9c3240;	
+							}
+						#header #header_top #right #nro .headline{
+						margin: 0;
+						padding: 2px 10px 0 0;	
+						}
+					#header #header_top #right #phone{
+					color: #2c338e;
+					font-size: 26px;
+					font-weight: normal;
+					text-align: right;
+					}
+					#header #header_top #right #signupbox{
+					position: absolute;
+					top: 44px;
+					left: 140px;
+					width: 169px;
+					background: #c5c6e2;
+					color:#fff;
+					margin:.25em 0 0 21px;
+					padding:3px 10px 10px 5px;
+					border: solid 3px #585aa5;
+					z-index: 800;
+					display: none;
+					font-size: 11px;
+					}
+						#header #header_top #right #signupbox a{
+						border: none;
+						background: none;
+						margin: 0;
+						padding: 15px 0 0 0;	
+						}
+						#header #header_top #right .signupemail{
+						width:160px;
+						margin: 2px;
+						}
+					
+				#header #header_bottom{
+				clear: both;
+				width: 900px;
+				margin: 0 auto;
+				height: 45px;
+				padding: 0;
+				background: #9b333e;
+				}
+				#header #header_bottom #navigation{
+				height: 45px;
+				width: 693px;
+				margin: 0;
+				padding: 0 0 0 0;
+				float: left;
+				background: #2e3190;
+				}
+				#header #header_bottom #utility{
+				float: right;
+				height: 45px;
+				width: 207px;
+				margin: 0;
+				padding: 0;
+				z-index: 700;
+				}
+		#home{
+		clear: both;
+		width: 900px;
+		margin: 0 auto;
+		position: relative;
+		top: 0;
+		}
+			#home #frame1{
+			background: transparent url('../images/design/home_content_bg1.jpg') no-repeat top left;
+			}
+			#home #frame2{
+			background: transparent url('../images/design/home_content_bg2.jpg') no-repeat top left;	
+			}
+			#home #frame3{
+			background: transparent url('../images/design/home_content_bg3.jpg') no-repeat top left;
+			}
+			#home #content_home{
+			margin: 0;
+			padding: 0;
+			width: 900px;
+			height: 484px;
+			}
+				#home #content_home h1{
+				font-weight: normal;
+				color: #fff;
+				margin: 0;
+				padding: 0;
+				font-size: 26px;
+				position: relative;
+				top: 325px;
+				left: 355px;
+				width: 535px;
+				}
+				#home #content_home h2{
+				font-weight: bold;
+				color: #fff;
+				margin: 0;
+				padding: 0;
+				font-size: 26px;
+				position: relative;
+				top: 315px;
+				left: 355px;
+				width: 500px;	
+				}
+				#home #content_home .content{
+				color: #fff;
+				margin: 0;
+				padding: 0;
+				font-size: 14px;
+				position: relative;
+				top: 315px;
+				left: 355px;
+				width: 550px;
+				}
+				#home #content_home ul{
+				list-style-type: none;
+				margin: 0;
+				padding: 0;	
+				}
+					#home #content_home li{
+					float: left;
+					margin: 0;
+					padding: 10px 5px 0 0;	
+					}
+				#home #content_home .button a{
+				text-decoration: none;
+				padding: 5px 10px 5px 10px;
+				margin: 0;
+				background: #9b333e;
+				color: #fff;
+				font-size: 15px;
+				position: relative;
+				top: 315px;
+				left: 355px;	
+				}
+					#home #content_home .button a:hover{
+					text-decoration: none;
+					background: #b74a55;
+					}
+			#home #remarkables{
+			clear: both;
+			margin: 0 auto;
+			padding: 0;
+			width: 900px;
+			height: 168px;
+			z-index: 100;
+			background: #30318e;
+			}
+			#home #remarkables .remarkable{
+			float: left;
+			color: #fff;
+			background: #585aa5;
+			margin: 20px 0 20px 19px;
+			padding: 0;
+			width: 275px;
+			height: 125px;
+			-moz-box-shadow: 2px 2px 3px #333; /* Firefox 3.6 and earlier */	
+			-webkit-box-shadow: 2px 2px 3px #333; /* Safari */
+			box-shadow: 2px 2px 3px #333;	
+			position: relative;
+			}
+				#home #remarkables .remarkable .remarkable_header{
+				font-size: 20px;
+				font-weight: normal;
+				margin: 5px 0 0 10px;
+				padding: 0;	
+				line-height: 1;
+				}
+				#home #remarkables .remarkable .remarkable_content{
+				font-size: 12px;
+				font-weight: normal;
+				margin: 5px 10px 5px 10px;
+				padding: 0;	
+				line-height: 1.25;
+				}
+				#home #remarkables .remarkable .remarkable_button{
+				position: absolute;
+				top: 95px;
+				margin: 0 0 0 10px;
+				padding: 0;
+				}
+					#home #remarkables .remarkable .remarkable_button a{
+					color: #fff;
+					background: #2e3190;
+					margin: 0;
+					padding: 2px 10px 2px 10px;
+					text-decoration: none;
+					}
+					#home #remarkables .remarkable .remarkable_button a:hover{
+					background: #b74a55;
+					}
+			#home #certificate{
+			position: absolute;
+			top: 397px;
+			left: 5px;	
+			}
+		#content{
+		clear: both;
+		width: 900px;
+		margin: 0 auto;
+		position: relative;
+		top: 0;
+		background: #fff;
+		overflow: auto;
+		border: solid #2d3290;
+		border-width: 0 0 10px 0;
+		}
+			#content #content_left{
+			margin: 0;
+			padding: 0;	
+			float: left;
+			width: 645px;
+			}
+				#content #content_left #content_inner_center{
+				clear: both;
+				margin: 0;
+				padding: 25px;	
+				float: left;
+				width: 595px;
+				}
+				#content #content_left #content_inner_center #job_table{
+				border: solid 1px #9B333E; 
+				-moz-box-shadow: -2px -2px 6px #333; 
+				-webkit-box-shadow: -2px -2px 6px #333; 
+				box-shadow: -2px -2px 6px #333;	
+				}
+					#content #content_left #content_inner_center #job_table #table_header{
+					background: #9B333E;
+					color: #fff;
+					font-weight: bold;
+					}
+					#content #content_left #content_inner_center #job_table .job_details{
+					background: #dba4aa;
+					padding: 10px;
+					border: solid 1px #b74a55;
+					}
+						#content #content_left #content_inner_center #job_table .job_details a{
+						color: #b74a55;		
+						}
+						#content #content_left #content_inner_center #job_table .job_details .button a{
+						color: #fff;
+						}
+				
+				#content #content_left #content_inner_left{
+				clear: both;
+				margin: 0;
+				padding: 0;	
+				float: left;
+				width: 275px;
+				}
+					#content #content_left #content_inner_left #picture{
+					-moz-box-shadow: -3px -3px 6px #333; /* Firefox 3.6 and earlier */	
+					-webkit-box-shadow: -3px -3px 6px #333; /* Safari */
+					box-shadow: -3px -3px 6px #333;	
+					width: 225px;
+					height: 195px;
+					margin: 30px 0 20px 20px;
+					padding: 0;
+					}
+						#content #content_left #content_inner_left #picture img{
+						margin: 0;
+						padding: 0;
+						border: 0;	
+						}
+					#content #content_left #content_inner_left #testimonial{
+					color: #9b333e;
+					font-size: 15px;
+					font-weight: normal;
+					margin: 0;
+					padding: 0px 45px 20px 20px;
+					}
+					#content #content_left #content_inner_left #testimonial2{
+					color: #9b333e;
+					font-size: 15px;
+					font-weight: normal;
+					margin: 0;
+					padding: 65px 45px 20px 20px;
+					}
+						#content #content_left #content_inner_left #testimonial .signature, #content #content_left #content_inner_left #testimonial2 .signature{
+						text-align: right;	
+						text-transform: uppercase;
+						}
+					#content #content_left #content_inner_left #video{
+					-moz-box-shadow: -3px -3px 6px #333; /* Firefox 3.6 and earlier */	
+					-webkit-box-shadow: -3px -3px 6px #333; /* Safari */
+					box-shadow: -3px -3px 6px #333;	
+					width: 225px;
+					height: 144px;
+					margin: 30px 0 20px 20px;
+					padding: 0;
+					}
+				#content #content_left #content_inner_right{
+				float: right;
+				margin: 0;
+				padding: 0 15px 50px 0;
+				width: 350px;
+				font-size: 14px;
+				}
+					#content #content_left #content_inner_right h1, #content #content_left #content_inner_center h1{
+					margin: 20px 0 0 0;
+					padding: 0;
+					color: #9b333e;
+					font-weight: normal;
+					font-size: 30px;
+					}
+					#content #content_left #content_inner_right .cta_button a{
+					text-decoration: none;
+					padding: 5px 10px 5px 10px;
+					margin: 0;
+					background: #9b333e;
+					color: #fff;
+					font-size: 15px;	
+					}
+					#content #content_left #content_inner_right .cta_button a:hover{
+					text-decoration: none;
+					background: #b74a55;
+					}
+					
+					#content #content_left #content_inner_right .button{
+					margin: 0 0 50px 0;	
+					}
+					#content #content_left #content_inner_right .button a, #content #content_left #content_inner_center .button a{
+					text-decoration: none;
+					padding: 3px 10px 3px 10px;
+					margin: 0;
+					background: #9b333e;
+					color: #fff;
+					font-size: 15px;	
+					}
+					#content #content_left #content_inner_right .button a:hover, #content #content_left #content_inner_center .button a:hover{
+					text-decoration: none;
+					background: #b74a55;
+					}
+			#content #content_right{
+			margin: 0;
+			padding: 0;
+			float: right;
+			width: 255px;
+			}
+				#content #content_right #remarkables{
+				clear: both;
+				margin: 35px 0 0 5px;
+				padding: 0;
+				width: 250px;
+				}
+					#content #content_right #remarkables .remarkable{
+					color: #fff;
+					background: #8283bc;
+					margin: 10px 0 30px 0;
+					padding: 5px;
+					width: 240px;
+					-moz-box-shadow: -2px -2px 3px #333; /* Firefox 3.6 and earlier */	
+					-webkit-box-shadow: -2px -2px 3px #333; /* Safari */
+					box-shadow: -2px -2px 3px #333;
+					}
+						#content #content_right #remarkables .remarkable .remarkable_header{
+						font-size: 20px;
+						font-weight: normal;
+						margin: 5px 0 0 10px;
+						padding: 0;	
+						line-height: 1;
+						}
+						#content #content_right #remarkables .remarkable .remarkable_content{
+						font-size: 12px;
+						font-weight: normal;
+						margin: 5px 10px 5px 10px;
+						padding: 0;	
+						line-height: 1.25;
+						}
+						#content #content_right #remarkables .remarkable .remarkable_button{
+						margin: 0 0 10px 10px;
+						padding: 0;
+						}
+							#content #content_right #remarkables .remarkable .remarkable_button a{
+							color: #fff;
+							background: #2e3190;
+							margin: 0;
+							padding: 2px 10px 2px 10px;
+							text-decoration: none;
+							}
+							#content #content_right #remarkables .remarkable .remarkable_button a:hover{
+							background: #585aa5;
+							}
+							#content #content_right #remarkables .remarkable a{
+							color: #fff;	
+							}
+		#footer{
+		clear: both;
+		width: 1000px;
+		margin: auto;
+		padding: 0;
+		color: #30318e;
+		z-index: 3;
+		}
+			#footer a{
+			color: #30318e;	
+			}
+			#footer #footer_nav{
+			margin: 0;
+			padding: 0 0 0 10px;
+			margin: auto;	
+			width: 775px;
+			}
+				#footer #footer_nav a{
+				padding: 0 7px 0 0;
+				text-decoration: none;
+				}
+					#footer #footer_nav a:hover{
+					text-decoration: underline;	
+					}
+				#footer #footer_nav ul{
+				margin: 0 0 0 10px;
+				padding: 0;
+				list-style:none;	
+				}
+					#footer #footer_nav li{
+					float: left;
+					margin: 0;
+					padding: 5px 5px 0px 2px;	
+					}
+			#footer #copyright_info, #footer #social_media{
+			clear: both;
+			width: 1000px;
+			padding: 0;
+			margin: auto;
+			text-align: center;
+			}
+				#footer #copyright_info a, #footer #social_media a{
+				text-decoration: none;
+				}
+				#footer #copyright_info a:hover, #footer #social_media a:hover{
+				text-decoration: underline;	
+				}
+				#footer #social_media ul{
+				margin: 0 0 0 475px;
+				padding: 0;
+				list-style: none;	
+				}
+					#footer #social_media li{
+					float: left;
+					margin: 0;
+					padding: 5px 5px 0px 2px;	
+					}
+			
+#footer #footer_nav .no_border{
+border: none;	
+padding: 0;
+}
+.red{
+color: red;	
+}
+.error{
+display: none;	
+}
+#map{
+margin: 50px 0 0 0;	
+}

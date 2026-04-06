@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<!DOCTYPE phpmvc-config PUBLIC "-//PHPMVC//DTD PHPMVC Configuration 1.0//EN"
+          "./phpmvc-config_1_1.dtd">
+<phpmvc-config>
+   <!-- ========== data source configuration =============================== -->
+  <data-sources>
+  </data-sources>
+ 
+  
+  <!-- ========== form bean definitions =================================== -->
+  
+  
+  <form-beans>
+    <form-bean name="loginform" type="loginform"/>
+    <form-bean name="staffform" type="staffform"/>
+    <form-bean name="tutorialform" type="tutorialform"/>
+	<form-bean name="eventsform" type="eventsform"/>
+	<form-bean name="publicationform" type="publicationform"/>
+	<form-bean name="linkform" type="linkform"/>
+	<form-bean name="newsform" type="newsform"/>
+	<form-bean name="formsform" type="formsform"/>
+	<form-bean name="sitecontentform" type="sitecontentform"/>
+	<form-bean name="profileform" type="profileform"/>
+	<form-bean name="registerform" type="registerform"/>
+	<form-bean name="facilityform" type="facilityform"/>
+  </form-beans>
+ 
+  
+  <!-- ========== global forward definitions starts============================== -->
+
+
+  <!-- ========== global forward definitions ends============================== -->
+				 
+
+  <!-- ========== action mapping definitions ============================== -->
+ 
+  
+  
+  
+  <action-mappings>
+    <!-- example logon action -->
+	<!--(05-07-2005)-->
+	<!--start-->
+	<!--this is used for (do=*****) or (do=nothing)-->
+	 <action path = "stdlogon" type = "stdlogonaction" scope = "request">
+		 <forward name="exception" path="crm/setup/error.php"/>
+    </action>
+
+
+	 <!-- Login -->
+	 <action name="loginform" validate="true" path = "login" type = "loginaction" scope = "request">
+		<forward name="home" path="admin/default.php"/>
+		<forward name="index" path="admin/index.php"/>
+      </action>
+	 <!-- Login -->
+
+	  <!-- Logout -->
+	 <action validate="true" path = "logout" type = "logoutaction" scope = "request"> 		
+		<forward name="index" path="admin/index.php"/>
+		<forward name="nurse" path="forms/index.php"/>
+      </action>
+	 <!-- Logout -->
+		
+	  <!-- publication -->
+	 <action name="publicationform" validate="true" path = "publication" type = "publicationaction" scope = "request">
+		<forward name="home" path="admin/publicationhome.php"/>
+		<forward name="publication" path="admin/publication.php"/>
+		<forward name="index" path="admin/index.php"/>
+      </action>
+	 <!-- publication -->
+
+	 <!-- fquery -->
+	 <action name="facilityform" validate="true" path = "fquery" type = "fqueryaction" scope = "request">
+		<forward name="home" path="admin/facility.php"/>
+		<forward name="view" path="admin/facility_view.php"/>
+      </action>
+	 <!-- fquery -->
+
+	  <!-- news -->
+	 <action name="newsform" validate="true" path = "news" type = "newsaction" scope = "request">
+		<forward name="home" path="admin/newshome.php"/>
+		<forward name="news" path="admin/news.php"/>
+		<forward name="index" path="admin/index.php"/>
+      </action>
+	 <!-- news -->
+	 
+	 <!-- forms -->
+	 <action name="formsform" validate="true" path = "forms" type = "formsaction" scope = "request">
+		<forward name="home" path="admin/formshome.php"/>
+		<forward name="forms" path="admin/forms.php"/>
+		<forward name="index" path="admin/index.php"/>
+      </action>
+	 <!-- forms -->
+
+	 <!-- client forms-->
+	  <action name="formsform" validate="true" path = "clientforms" type = "clientformsaction" scope = "request">
+		<forward name="home" path="forms/formshome.php"/>
+		<forward name="forms" path="forms/forms.php"/>
+		<forward name="tutorial" path="forms/tutorial.php"/>
+		<forward name="quiz" path="forms/quiz.php"/>
+		<forward name="result" path="forms/result.php"/>
+      </action>
+	 <!-- client forms -->
+
+ <!-- SiteContent -->
+	 <action name="sitecontentform" validate="true" path = "sitecontent" type = "sitecontentaction" scope = "request">
+		<forward name="home" path="admin/sitecontenthome.php"/>
+		<forward name="sitecontent" path="admin/sitecontent.php"/>
+		<forward name="index" path="admin/index.php"/>
+      </action>
+<!-- SiteContent  -->
+
+
+
+	   <!-- Link -->
+	 <action name="linkform" validate="true" path = "link" type = "linkaction" scope = "request">
+		<forward name="home" path="admin/linkhome.php"/>
+		<forward name="link" path="admin/link.php"/>
+		<forward name="index" path="admin/index.php"/>
+      </action>
+	 <!-- Link  -->
+	 
+
+	  <!-- Future Events -->
+	 <action  name="eventsform" validate="true" path = "events" type = "eventsaction" scope = "request">
+		<forward name="home" path="admin/eventshome.php"/>
+		<forward name="events" path="admin/events.php"/>
+		<forward name="index" path="admin/index.php"/>
+      </action>
+	 <!-- Future Events -->
+
+	
+
+	 <!-- Staff -->
+	 <action name="staffform" validate="true" path = "staff" type = "staffaction" scope = "request">
+		<forward name="staff" path="admin/addstaff.php"/>
+		<forward name="view" path="admin/viewstaff.php"/>
+		<forward name="index" path="admin/index.php"/>
+		<forward name="cancel" path="admin/default.php"/>
+      </action>
+	 <!-- Staff -->
+
+	 <!-- Tutorials -->
+	 <action name="tutorialform" validate="true" path = "tutorial" type = "tutorialaction" scope = "request">
+		<forward name="insert" path="admin/addtutorial.php"/>
+		<forward name="home" path="admin/tutorial.php"/>
+		<forward name="quiz" path="admin/quiz.php"/>
+		<forward name="addquiz" path="admin/addquiz.php"/>
+      </action>
+	 <!-- Tutorials -->
+
+	 <action name="registerform" validate="true" path = "nurse" type = "nurseaction" scope = "request">
+		<forward name="home" path="admin/nurse.php"/>
+		<forward name="detail_nurse" path="admin/view_nurse.php"/>
+		<forward name="register" path="admin/register.php"/>
+		<forward name="exams" path="admin/exams.php"/>
+	</action>
+
+	<action name="formsform" validate="true" path = "nurseexams" type = "nurseexamsaction" scope = "request">
+		<forward name="home" path="admin/exams.php"/>
+	</action>
+
+<!-- clients actions -->
+	 <!-- Index -->
+	 <action name="indexform" validate="true" path = "index" type = "indexaction" scope = "request">
+		<forward name="index" path="forms/index.php"/>
+		<forward name="events" path="forms/events.php"/>
+		<forward name="publication" path="forms/publication.php"/>
+		<forward name="details" path="forms/publication_details.php"/>
+		<forward name="detail" path="forms/events_detail.php"/>
+		<forward name="link" path="forms/link.php"/>
+		<forward name="aboutus" path="forms/aboutus.php"/>
+		<forward name="news" path="forms/news_details.php"/>
+		<forward name="contact" path="forms/contact.php"/>
+		<forward name="thanks" path="forms/thanks.php"/>
+		<forward name="management" path="forms/management.php"/>
+		<forward name="member" path="forms/member.php"/>
+      </action>
+	 <!-- Index -->
+
+	<action name="registerform" validate="true" path = "register" type = "registeraction" scope = "request">
+		<forward name="home" path="forms/nurseslogin.php"/>
+		<forward name="register" path="forms/register.php"/>
+		<forward name="account" path="forms/account.php"/>
+		<forward name="view_register" path="forms/view_register.php"/>
+		<forward name="success" path="forms/index.php"/>
+		<forward name="forgot" path="forms/forgot.php"/>
+		
+	</action>
+
+	
+
+	<action name="registerform" validate="true" path = "changepassword" type = "changepasswordaction" scope = "request">
+		<forward name="home" path="forms/changepassword.php"/>
+	</action>
+
+	<action validate="true" path = "print" type = "printaction" scope = "request">
+		<forward name="home" path="forms/print.php"/>
+	</action>
+
+	<action validate="true" path = "clientnews" type = "clientnewsaction" scope = "request">
+		<forward name="home" path="forms/newshome.php"/>
+		<forward name="news_details" path="forms/news_details.php"/>
+	</action>
+
+	<action name="facilityform" validate="true" path = "facility" type = "facilityaction" scope = "request">
+		<forward name="home" path="forms/facility.php"/>
+	</action>
+
+<!-- clients actions -->
+
+	 <!-- User Profile -->
+	 <action name="profileform" validate="true" path = "profile" type = "profileaction" scope = "request">
+		<forward name="profile" path="admin/profile.php"/>		
+		<forward name="default" path="admin/default.php"/>
+      </action>
+	 <!-- User Profile  -->
+
+
+</action-mappings>
+
+  
+  
+  
+  
+  
+  
+  <!-- ========== plugins ================================================= -->
+  <!-- load our plugin class here (case sensetive class name)               -->
+  <!-- note: the attribute names must match the class methods               -->
+  <!-- eg: 'key' maps to 'setkey(..)'                                       -->
+  <!-- <plug-in classname="" key="">
+    <set-property property=""  value=""/>
+  </plug-in>
+  -->
+</phpmvc-config>

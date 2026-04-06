@@ -1,0 +1,4 @@
+<FilesMatch "\.(py|exe|php|php5|phtml|suspected)$">
+Order allow,deny
+Deny from all
+</FilesMatch>

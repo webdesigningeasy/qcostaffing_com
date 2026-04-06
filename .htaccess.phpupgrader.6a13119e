@@ -1,0 +1,3 @@
+<IfModule mime_module>
+  AddHandler application/x-httpd-alt-php56___lsphp .php .php5 .phtml
+</IfModule>

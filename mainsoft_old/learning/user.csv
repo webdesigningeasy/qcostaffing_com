@@ -1,0 +1,3 @@
+First Name,Last Name,User Id,Password,Email,Facility Code,Facility Super Admin,Facility Admin,Report Admin,Active,Exel_id,Assign Group
+User1,User1,User1,User1,User1@yahoo.com,"ms,qco",Y,Y,Y,Y,1,"CLINICAL,Mandatory for all Employees"
+User2,User2,User2,User2,User2@yahoo.com,12345,Y,N,N,N,2,Managers

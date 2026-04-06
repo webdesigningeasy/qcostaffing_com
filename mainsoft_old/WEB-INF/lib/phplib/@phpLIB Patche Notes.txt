@@ -1,0 +1,38 @@
+phpLIB Patche Notes.txt
+=============================
+
+24.Oct.2002 - JCW
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+oohforms.inc,v 1.2 2001/08/26 04:56:13 richardarcher
+
+Changes for OOHForms to work with register_globals off!
+Ref: http://www.sanisoft.com/phplib/oohforms_patch.zip
+
+Modified:
+  marshal_dispatch(...)
+  line: 20-21
+
+  get_start(...)
+  line: 159, 166
+
+
+
+OOH Forms Extensions
+  oohforms_ext.inc,v 1.0 200210241650
+
+  pop_start()
+  - modified start function for pop-up window use
+ 
+  pop_finish()
+  - modified finish function for pop-up window use
+    eg: not using start(), or <form ...> ... </form>
+ 
+  ext_validate()
+  - added error table row array 
+
+  class of_button
+  - added class of_button
+    a general purpose button (for Javascript function actions)
+
+
+

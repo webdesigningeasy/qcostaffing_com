@@ -1,0 +1,1 @@
+<?header("location:main.php?do=index&action=home");?>

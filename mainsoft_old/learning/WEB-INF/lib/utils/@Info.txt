@@ -1,0 +1,7 @@
+
+object_dump.lib        version 1.0
+
+Kyle Jerviss
+kjj@fusion-solutions.com
+
+

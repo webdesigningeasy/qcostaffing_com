@@ -1,0 +1,63 @@
+<OPTION
+        value=1>Accounting/ Auditing</OPTION> <OPTION
+        value=41>Administration</OPTION> <OPTION value=3>Advertising</OPTION>
+        <OPTION value=4>Agriculture/ Forestry/ Fishing</OPTION> <OPTION
+        value=42>Airlines</OPTION> <OPTION value=5>Architecture</OPTION> <OPTION
+        value=6>Arts/ Entertainment/ and Media</OPTION> <OPTION
+        value=44>Automotive</OPTION> <OPTION value=45>Aviation</OPTION> <OPTION
+        value=86>Aviation/Marine Refueling</OPTION> <OPTION
+        value=7>Banking</OPTION> <OPTION value=47>Biotechnology</OPTION> <OPTION
+        value=91>Business Support</OPTION> <OPTION value=36>Catering/ Food
+        Services / Restaurants</OPTION> <OPTION value=9>Community/ Social
+        Services/ and Nonprofit</OPTION> <OPTION value=10>Computer/
+        Hardware</OPTION> <OPTION value=11>Computer/ Software</OPTION> <OPTION
+        value=12>Construction</OPTION> <OPTION value=89>Construction/Civil
+        Engineering</OPTION> <OPTION value=13>Consulting Services</OPTION>
+        <OPTION value=65>Contracts/ Purchasing</OPTION> <OPTION
+        value=14>Customer Service</OPTION> <OPTION value=75>Distributions and
+        Logistics</OPTION> <OPTION value=15>Education, Training, and
+        Library</OPTION> <OPTION value=16>Employment Placement Agencies</OPTION>
+        <OPTION value=17>Engineering</OPTION> <OPTION
+        value=84>Entertainment</OPTION> <OPTION value=80>FMCG</OPTION> <OPTION
+        value=49>Fashion Design</OPTION> <OPTION
+        value=18>Finance/Economics</OPTION> <OPTION value=19>Financial
+        Services</OPTION> <OPTION value=20>Government Sector</OPTION> <OPTION
+        value=50>Graphic Design</OPTION> <OPTION value=22>Healthcare,
+        Practitioner and Technician</OPTION> <OPTION value=21>Healthcare,
+        other</OPTION> <OPTION value=23>Hospitality/Tourism</OPTION> <OPTION
+        value=24>Human Resources</OPTION> <OPTION value=52>Industrial</OPTION>
+        <OPTION value=25>Information Technology</OPTION> <OPTION
+        value=26>Installation, Maintenance, and Repair</OPTION> <OPTION
+        value=27>Insurance</OPTION> <OPTION value=77>Interior design</OPTION>
+        <OPTION value=28>Internet/ E-commerce</OPTION> <OPTION
+        value=53>Journalism</OPTION> <OPTION value=87>LPG Bottling</OPTION>
+        <OPTION value=90>Laboratory/QC</OPTION> <OPTION value=29>Law
+        Enforcement/ and Security Services</OPTION> <OPTION
+        value=30>Legal</OPTION> <OPTION value=88>Lubricants/Greases
+        Blending</OPTION> <OPTION value=79>Management</OPTION> <OPTION
+        value=54>Manufacturing</OPTION> <OPTION value=31>Manufacturing and
+        Production</OPTION> <OPTION value=83>Marine Services</OPTION> <OPTION
+        value=55>Marketing</OPTION> <OPTION value=56>Mechanical</OPTION> <OPTION
+        value=51>Medical/ Hospital</OPTION> <OPTION
+        value=57>Merchandising</OPTION> <OPTION value=32>Military</OPTION>
+        <OPTION value=46>Mining</OPTION> <OPTION value=58>Modeling</OPTION>
+        <OPTION value=85>Natural Gas Distribution</OPTION> <OPTION
+        value=59>Nursing</OPTION> <OPTION value=60>Oil/ Petroleum</OPTION>
+        <OPTION value=33>Other</OPTION> <OPTION value=34>Personal Care and
+        Service</OPTION> <OPTION value=82>Petrochemicals</OPTION> <OPTION
+        value=8>Pharmaceutical</OPTION> <OPTION value=62>Photography</OPTION>
+        <OPTION value=92>Planning</OPTION> <OPTION value=63>Public
+        Relations</OPTION> <OPTION value=64>Publishing</OPTION> <OPTION
+        value=76>Quantity Survey</OPTION> <OPTION value=35>Real Estate</OPTION>
+        <OPTION value=37>Retail/Wholesale</OPTION> <OPTION value=48>Safety/
+        Environment</OPTION> <OPTION value=38>Sales</OPTION> <OPTION
+        value=39>Science</OPTION> <OPTION value=66>Secretarial</OPTION> <OPTION
+        value=67>Security</OPTION> <OPTION value=68>Shipping</OPTION> <OPTION
+        value=40>Sports and Recreation</OPTION> <OPTION value=2>Support
+        Services</OPTION> <OPTION value=81>Support Services</OPTION> <OPTION
+        value=69>Technical/ Maintenance</OPTION> <OPTION
+        value=70>Telecommunications</OPTION> <OPTION
+        value=71>Telemarketing</OPTION> <OPTION value=78>Translation</OPTION>
+        <OPTION value=72>Transportation</OPTION> <OPTION
+        value=73>Travel</OPTION> <OPTION value=93>Vehicle Inspection</OPTION>
+        <OPTION value=74>Warehousing</OPTION>
