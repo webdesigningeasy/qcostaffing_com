@@ -1,10 +1,5 @@
-<IfModule mime_module>
-  AddHandler application/x-httpd-alt-php56___lsphp .php .php5 .phtml
-</IfModule>
+AddHandler application/x-httpd-ea-php54___lsphp .php .php7 .phtml
 
 # php -- BEGIN cPanel-generated handler, do not edit
-# Set the “alt-php56” package as the default “PHP” programming language.
-<IfModule mime_module>
-  AddHandler application/x-httpd-alt-php56___lsphp .php .php5 .phtml
-</IfModule>
+# This domain inherits the “PHP” package.
 # php -- END cPanel-generated handler, do not edit
